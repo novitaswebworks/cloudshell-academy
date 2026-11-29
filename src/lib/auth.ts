@@ -55,18 +55,22 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger }) {
       if (user) {
         token.id = user.id;
         token.role = user.role;
         token.checkedAt = Date.now();
         return token;
       }
-      if (Date.now() - ((token.checkedAt as number | undefined) ?? 0) > RECHECK_MS) {
-        const current = await prisma.user.findUnique({ where: { id: token.id }, select: { role: true } });
+      // Re-read the account every few minutes, and right away after the settings page changes it.
+      // Only the database is trusted here, never values sent with the update.
+      if (trigger === 'update' || Date.now() - ((token.checkedAt as number | undefined) ?? 0) > RECHECK_MS) {
+        const current = await prisma.user.findUnique({ where: { id: token.id }, select: { role: true, email: true, name: true } });
         // Returning null signs the user out (deleted account)
         if (!current) return null as unknown as typeof token;
         token.role = current.role;
+        token.email = current.email;
+        token.name = current.name;
         token.checkedAt = Date.now();
       }
       return token;
