@@ -1,12 +1,19 @@
-# Builds the lab image every student's lab runs (labs/Dockerfile) and publishes it to Docker Hub as
-# <DOCKERHUB_USERNAME>/cloudshell-lab:2, the image LAB_BACKEND=cloud starts labs from.
-# Runs when labs/ changes, or by hand from the Actions tab.
+# Builds the lab images and publishes them to Docker Hub, where cloud labs (LAB_BACKEND=cloud) start from:
+#   <DOCKERHUB_USERNAME>/cloudshell-lab:<tag>         every course
+#   <DOCKERHUB_USERNAME>/cloudshell-lab-docker:<tag>  the Docker course (the same lab plus a Docker engine)
+# The tag comes from src/lib/labImage.ts, the same place the app reads it.
+#
+# Safeguards, because Docker's machines cache images by tag:
+# - each image carries a hash of labs/ as a label;
+# - if the tag already holds this exact labs/ content, nothing is rebuilt;
+# - if it holds different content, the run fails and asks for a new tag instead of overwriting it;
+# - both images are smoke-tested before anything is pushed.
 name: Lab image
 
 on:
   push:
     branches: [main]
-    paths: ['labs/**', '.github/workflows/lab-image.yml']
+    paths: ['labs/**', 'src/lib/labImage.ts', '.github/workflows/lab-image.yml']
   workflow_dispatch:
 
 permissions:
@@ -14,13 +21,24 @@ permissions:
 
 concurrency:
   group: lab-image
-  cancel-in-progress: true
+  # never stop a run halfway through pushing
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Read the tag and hash labs/
+        id: meta
+        run: |
+          tag=$(sed -n "s/^export const LAB_TAG = '\(.*\)';/\1/p" src/lib/labImage.ts)
+          [ -n "$tag" ] || { echo "::error::Could not read LAB_TAG from src/lib/labImage.ts"; exit 1; }
+          hash=$(find labs -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "hash=$hash" >> "$GITHUB_OUTPUT"
+          echo "Tag $tag, labs/ hash $hash"
 
       - uses: docker/setup-buildx-action@v3
 
@@ -29,27 +47,104 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      # Docker Cloud Sandboxes run x86_64, which is what GitHub's runners are, so no emulation is needed
-      - uses: docker/build-push-action@v6
+      - name: Check what the tag holds on Docker Hub
+        id: check
+        env:
+          USER: ${{ secrets.DOCKERHUB_USERNAME }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          HASH: ${{ steps.meta.outputs.hash }}
+        run: |
+          label() {
+            docker buildx imagetools inspect "$1" --format '{{json .Image}}' 2>/dev/null \
+              | jq -r '[.. | objects | .Labels? // empty | .["org.rootcamp.labs-hash"] // empty] | first // empty'
+          }
+          exists() { docker buildx imagetools inspect "$1" >/dev/null 2>&1; }
+          build=false
+          for repo in cloudshell-lab cloudshell-lab-docker; do
+            ref="$USER/$repo:$TAG"
+            if ! exists "$ref"; then
+              echo "$ref does not exist yet: will build"; build=true; continue
+            fi
+            have=$(label "$ref")
+            if [ "$have" = "$HASH" ]; then
+              echo "$ref already holds this labs/ content"
+            elif [ -z "$have" ]; then
+              echo "::warning::$ref has no content label (built before this check): rebuilding it once with the label"
+              build=true
+            else
+              echo "::error::$ref already holds different labs/ content ($have, now $HASH). Bump LAB_TAG in src/lib/labImage.ts: cloud labs cache images by tag and would keep the old build."
+              exit 1
+            fi
+          done
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+
+      # Build into the runner first, so the images can be tested before anything is pushed
+      - name: Build the lab image
+        if: steps.check.outputs.build == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: labs
+          target: lab
+          platforms: linux/amd64
+          load: true
+          tags: test/lab
+          labels: org.rootcamp.labs-hash=${{ steps.meta.outputs.hash }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build the Docker-course image
+        if: steps.check.outputs.build == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: labs
+          target: docker
+          platforms: linux/amd64
+          load: true
+          tags: test/lab-docker
+          labels: org.rootcamp.labs-hash=${{ steps.meta.outputs.hash }}
+          cache-from: type=gha
+
+      - name: Smoke-test the images
+        if: steps.check.outputs.build == 'true'
+        run: |
+          set -eux
+          # every tool the lessons call, the SQL course's data and the Git practice remote
+          docker run --rm test/lab bash -c 'aws --version && terraform version && sqlite3 --version && python3 --version \
+            && git --version && actionlint --version && jq --version && test -f /opt/labs/shop.sql && test -d /srv/git'
+          # the mock AWS starts and answers, like cloud labs start it
+          docker run --rm test/lab bash -c 'moto_server -H 127.0.0.1 -p 4566 >/tmp/moto.log 2>&1 &
+            for i in $(seq 60); do curl -sf -o /dev/null http://127.0.0.1:4566/moto-api/ && exit 0; sleep 0.5; done
+            cat /tmp/moto.log; exit 1'
+          # the Docker engine starts and runs a build (a cloud lab is its own VM; here that needs --privileged)
+          docker run --rm --privileged test/lab-docker bash -c 'dockerd >/tmp/d.log 2>&1 &
+            for i in $(seq 60); do docker info >/dev/null 2>&1 && break; sleep 0.5; done
+            docker compose version && docker buildx version
+            printf "FROM scratch\nCOPY f /f\n" > Dockerfile && touch f && docker build -q -t t . >/dev/null && echo built'
+
+      - name: Push the lab image
+        if: steps.check.outputs.build == 'true'
+        uses: docker/build-push-action@v6
         with:
           context: labs
           target: lab
           platforms: linux/amd64
           push: true
+          labels: org.rootcamp.labs-hash=${{ steps.meta.outputs.hash }}
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/cloudshell-lab:2
+            ${{ secrets.DOCKERHUB_USERNAME }}/cloudshell-lab:${{ steps.meta.outputs.tag }}
             ${{ secrets.DOCKERHUB_USERNAME }}/cloudshell-lab:${{ github.sha }}
           cache-from: type=gha
-          cache-to: type=gha,mode=max
-      # The Docker course's image: the lab above plus a Docker engine
-      - uses: docker/build-push-action@v6
+
+      - name: Push the Docker-course image
+        if: steps.check.outputs.build == 'true'
+        uses: docker/build-push-action@v6
         with:
           context: labs
           target: docker
           platforms: linux/amd64
           push: true
+          labels: org.rootcamp.labs-hash=${{ steps.meta.outputs.hash }}
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/cloudshell-lab-docker:2
+            ${{ secrets.DOCKERHUB_USERNAME }}/cloudshell-lab-docker:${{ steps.meta.outputs.tag }}
             ${{ secrets.DOCKERHUB_USERNAME }}/cloudshell-lab-docker:${{ github.sha }}
           cache-from: type=gha
-          cache-to: type=gha,mode=max

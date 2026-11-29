@@ -1,4 +1,5 @@
 import Docker from 'dockerode';
+import { LAB_TAG } from './labImage';
 import crypto from 'crypto';
 import { HISTORY_ENV } from './lessons';
 import { CloudLabs } from './cloudLabs';
@@ -13,8 +14,7 @@ export interface SessionConfig {
 }
 
 // Built from labs/Dockerfile with `npm run build-labs`: every tool the lessons call, in one image
-// Bump the tag whenever labs/Dockerfile changes: cloud machines cache by tag, so a reused tag can serve an old build
-export const LAB_IMAGE = 'cloudshell-lab:2';
+export const LAB_IMAGE = `cloudshell-lab:${LAB_TAG}`;
 
 // Courses whose lessons download things (curl, apt, docker pull, terraform init) get outbound internet.
 // Git and GitHub Actions work offline (their "GitHub" remote is local). LAB_INTERNET=false locks every lab down.
