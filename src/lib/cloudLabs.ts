@@ -39,7 +39,8 @@ export const AWS_ENV = {
 const SERVICE_START: Record<Service, string> = {
   // moto, a mock AWS, as "localstack"; account 000000000000 like LocalStack, which the lessons' ARNs use
   aws: `grep -q ' localstack$' /etc/hosts || echo '127.0.0.1 localstack' >> /etc/hosts
-pgrep -f moto_server >/dev/null || MOTO_ACCOUNT_ID=000000000000 exec moto_server -H 127.0.0.1 -p 4566 >/var/log/moto.log 2>&1`,
+# "already running?" asks the port: pgrep -f would match this very command line and never start it
+curl -sf -o /dev/null http://127.0.0.1:4566/moto-api/ || MOTO_ACCOUNT_ID=000000000000 exec moto_server -H 127.0.0.1 -p 4566 >/var/log/moto.log 2>&1`,
   docker: 'pgrep -x dockerd >/dev/null || exec dockerd >/var/log/dockerd.log 2>&1',
 };
 const SERVICE_READY: Record<Service, string> = {
