@@ -128,10 +128,30 @@ stopped) and resumed with its files when the student returns.
 1. Create a Docker personal access token with **Cloud Sandboxes access** and **Public Repo Read-only**.
 2. In `.env`: `LAB_BACKEND="cloud"`, `DOCKER_SANDBOX_USER="<docker-id>"`, `DOCKER_SANDBOX_PAT="<token>"`
    (optional: `LAB_IDLE_MINUTES`, default 20).
-3. `docker login`, then `npm run push-labs` to publish the lab image as `<docker-id>/cloudshell-lab:2` (x86_64).
-4. `npx prisma migrate deploy` (adds the `CloudLab` table), then `npm run dev` as usual.
+3. The lab images are published by GitHub Actions (`.github/workflows/lab-image.yml`) on every change to
+   `labs/`: `<docker-id>/cloudshell-lab:2` for every course, `<docker-id>/cloudshell-lab-docker:2` (plus a
+   Docker engine) for the Docker course. **Bump the tag** in the code and workflow whenever `labs/` changes:
+   Docker's machines cache images by tag and can keep serving an old build.
+4. `npx prisma migrate deploy`, then `npm run dev` as usual.
+
+All courses work on cloud labs. AWS and Terraform use [moto](https://github.com/getmoto/moto), a mock AWS
+that runs inside the lab as `http://localstack:4566` (locally that is LocalStack). The Docker course runs a
+real Docker engine in its lab, which is its own VM, so it needs no privileged containers or Sysbox.
+Mock AWS resources live in memory: they are gone after the lab's idle stop; files in the lab are kept.
+
+Limits online: one running lab per student, 30 lab starts an hour per student, and labs unused for
+`LAB_KEEP_DAYS` (default 7) are deleted each night by the `cleanup-labs` schedule in `vercel.json`
+(set `CRON_SECRET`). Progress is kept in the database.
 
 Without `LAB_BACKEND=cloud`, labs keep using local Docker.
+
+### Security and limits
+
+Sign-in: 10 tries per account and 30 per IP address every 15 minutes. Sign-up: 5 per IP address an hour,
+with a hidden field that catches simple bots. AI tutor: 20 questions per 10 minutes and 150 a day per
+student. Counters live in the `RateLimit` table. Sessions last 7 days, and a removed or demoted account
+loses access within 5 minutes. Seed the admin with `ADMIN_PASSWORD=... npm run seed` (never use the
+default password online).
 
 ### The Docker course
 
