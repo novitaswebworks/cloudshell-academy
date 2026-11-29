@@ -13,7 +13,7 @@
     "stop": "lsof -ti tcp:3000,3005 | xargs kill 2>/dev/null; echo stopped",
     "pull-images": "for i in docker:dind localstack/localstack:3.3.0; do docker pull $i || exit 1; done",
     "test": "tsx --test src/lib/progress.test.ts src/lib/lessons.test.ts src/lib/credentials.test.ts src/lib/rateLimit.test.ts src/components/home/shellScript.test.ts src/components/tutorFormat.test.ts src/content/courses.test.mts",
-    "build-labs": "docker build --target lab -t cloudshell-lab:1 labs",
+    "build-labs": "docker build --target lab -t cloudshell-lab:2 labs",
     "test:labs": "node scripts/prove-lesson-checks.mjs",
     "push-labs": "node scripts/push-labs.mjs",
     "postinstall": "prisma generate"

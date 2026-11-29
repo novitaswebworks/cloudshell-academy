@@ -128,7 +128,7 @@ stopped) and resumed with its files when the student returns.
 1. Create a Docker personal access token with **Cloud Sandboxes access** and **Public Repo Read-only**.
 2. In `.env`: `LAB_BACKEND="cloud"`, `DOCKER_SANDBOX_USER="<docker-id>"`, `DOCKER_SANDBOX_PAT="<token>"`
    (optional: `LAB_IDLE_MINUTES`, default 20).
-3. `docker login`, then `npm run push-labs` to publish the lab image as `<docker-id>/cloudshell-lab:1` (x86_64).
+3. `docker login`, then `npm run push-labs` to publish the lab image as `<docker-id>/cloudshell-lab:2` (x86_64).
 4. `npx prisma migrate deploy` (adds the `CloudLab` table), then `npm run dev` as usual.
 
 Without `LAB_BACKEND=cloud`, labs keep using local Docker.

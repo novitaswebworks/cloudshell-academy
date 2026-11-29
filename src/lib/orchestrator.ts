@@ -13,7 +13,8 @@ export interface SessionConfig {
 }
 
 // Built from labs/Dockerfile with `npm run build-labs`: every tool the lessons call, in one image
-export const LAB_IMAGE = 'cloudshell-lab:1';
+// Bump the tag whenever labs/Dockerfile changes: cloud machines cache by tag, so a reused tag can serve an old build
+export const LAB_IMAGE = 'cloudshell-lab:2';
 
 // Courses whose lessons download things (curl, apt, docker pull, terraform init) get outbound internet.
 // Git and GitHub Actions work offline (their "GitHub" remote is local). LAB_INTERNET=false locks every lab down.

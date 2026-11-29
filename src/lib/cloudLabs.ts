@@ -16,7 +16,7 @@ export const hashToken = (token: string) => crypto.createHash('sha256').update(t
 // Our lab image is published to Docker Hub as <docker-id>/cloudshell-lab:<tag>; LAB_CLOUD_IMAGE overrides it
 // The Docker course gets our image with a Docker engine instead of docker:dind (bash, history, the same tools).
 function cloudImage(localImage: string) {
-  if (localImage.startsWith('docker:')) return `${process.env.DOCKER_SANDBOX_USER}/cloudshell-lab-docker:1`;
+  if (localImage.startsWith('docker:')) return `${process.env.DOCKER_SANDBOX_USER}/cloudshell-lab-docker:2`;
   if (process.env.LAB_CLOUD_IMAGE) return process.env.LAB_CLOUD_IMAGE;
   if (localImage.startsWith('cloudshell-lab:')) return `${process.env.DOCKER_SANDBOX_USER}/${localImage}`;
   return localImage;

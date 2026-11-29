@@ -66,7 +66,7 @@ const caps = ['CHOWN', 'DAC_OVERRIDE', 'FOWNER', 'FSETID', 'SETUID', 'SETGID', '
 let problems = 0;
 for (const [file, attempt] of Object.entries(cases)) {
   const { data } = matter(fs.readFileSync(`${root}/${file}`, 'utf8'));
-  const c = execFileSync('docker', ['run', '-d', '--rm', '--network', 'none', '--memory', '256m', '--pids-limit', '50', '--cap-drop', 'ALL', ...caps, '--security-opt', 'no-new-privileges', '-w', '/workspace', 'cloudshell-lab:1', 'sleep', '300']).toString().trim();
+  const c = execFileSync('docker', ['run', '-d', '--rm', '--network', 'none', '--memory', '256m', '--pids-limit', '50', '--cap-drop', 'ALL', ...caps, '--security-opt', 'no-new-privileges', '-w', '/workspace', 'cloudshell-lab:2', 'sleep', '300']).toString().trim();
   try {
     if (data.setup && !sh(c, data.setup)) { console.log(`${file}: SETUP FAILED`); problems++; continue; }
     // ranCommand steps are proven elsewhere (history tests); here simulate the student having run them

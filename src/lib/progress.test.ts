@@ -29,8 +29,8 @@ test('a lesson with no steps is never complete', () => {
 });
 
 test('labs: the shared image, dind for Docker, internet only where lessons need it', () => {
-  assert.deepEqual(labForCourse('terraform-mastery'), { image: 'cloudshell-lab:1', envType: 'aws', internet: true, memoryMb: 1536 });
-  assert.deepEqual(labForCourse('git-essentials'), { image: 'cloudshell-lab:1', envType: 'standard', internet: false, memoryMb: 256 });
+  assert.deepEqual(labForCourse('terraform-mastery'), { image: 'cloudshell-lab:2', envType: 'aws', internet: true, memoryMb: 1536 });
+  assert.deepEqual(labForCourse('git-essentials'), { image: 'cloudshell-lab:2', envType: 'standard', internet: false, memoryMb: 256 });
   assert.equal(labForCourse('docker-fundamentals').image, 'docker:dind');
   assert.equal(labForCourse('unknown-course').internet, false);
 });
