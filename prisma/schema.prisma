@@ -104,6 +104,7 @@ model CloudLab {
   sessionId         String   @id // "<userId>-<courseSlug>", as the Docker backend uses
   sandboxName       String   @unique
   terminalTokenHash String
+  shellProcess      String? // the lab's terminal shell, re-attached after a reconnect
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 }

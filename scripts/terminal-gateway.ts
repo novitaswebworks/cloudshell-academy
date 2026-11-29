@@ -4,7 +4,7 @@ import crypto from 'crypto';
 import { StringDecoder } from 'string_decoder';
 import Docker from 'dockerode';
 import { orchestrator, labShell } from '../src/lib/orchestrator';
-import { LAB_ENV, keepAlive, runningSandbox, verifyTerminalToken } from '../src/lib/cloudLabs';
+import { attachCloudTerminal, parseInput, type Input } from '../src/lib/cloudTerminal';
 
 const PORT = Number(process.env.GATEWAY_PORT ?? 3005);
 const CLOUD = process.env.LAB_BACKEND === 'cloud';
@@ -38,21 +38,6 @@ if (!CLOUD) setInterval(async () => {
   }
 }, 60 * 1000);
 
-type Input = { resize: { cols: number; rows: number } } | { keepAlive: true } | { data: string };
-
-// Browser -> lab messages: plain text is keystrokes, "" is the keep-alive, NUL + JSON is the terminal size
-function parseInput(raw: string): Input | null {
-  if (raw === '') return { keepAlive: true };
-  if (!raw.startsWith('\u0000')) return { data: raw };
-  try {
-    const { cols, rows } = JSON.parse(raw.slice(1));
-    if (Number.isInteger(cols) && Number.isInteger(rows) && cols > 0 && rows > 0 && cols <= 500 && rows <= 300) return { resize: { cols, rows } };
-  } catch {
-    // a malformed control message is dropped rather than typed into the shell
-  }
-  return null;
-}
-
 wss.on('connection', async (ws, req) => {
   const url = new URL(req.url || '', `http://${req.headers.host}`);
   const containerId = url.searchParams.get('containerId');
@@ -63,6 +48,14 @@ wss.on('connection', async (ws, req) => {
 
   if (!containerId || !token) {
     ws.close(1008, 'Container ID and Token required');
+    return;
+  }
+
+  if (CLOUD) {
+    attachCloudTerminal(ws, containerId, token).catch((err) => {
+      console.error('Terminal connection failed:', err);
+      if (ws.readyState === ws.OPEN) ws.close(1011, 'Internal Server Error');
+    });
     return;
   }
 
@@ -79,67 +72,12 @@ wss.on('connection', async (ws, req) => {
   };
 
   try {
-    if (CLOUD) await connectCloud(ws, containerId, token, ready);
-    else await connectDocker(ws, containerId, token, ready);
+    await connectDocker(ws, containerId, token, ready);
   } catch (err) {
     console.error('Terminal connection failed:', err);
     ws.close(1011, 'Internal Server Error');
   }
 });
-
-async function connectCloud(ws: WebSocket, sandboxName: string, token: string, ready: (h: (i: Input) => void) => void) {
-  if (!(await verifyTerminalToken(sandboxName, token))) {
-    console.warn(`Auth failed for sandbox ${sandboxName}`);
-    ws.close(1008, 'Unauthorized');
-    return;
-  }
-
-  const sbx = await runningSandbox(sandboxName);
-  const proc = await sbx.processes.start({
-    args: ['/bin/bash'],
-    pty: { initialSize: { rows: 24, cols: 80 } },
-    workingDir: '/workspace',
-    env: { ...LAB_ENV, TERM: 'xterm-256color' },
-  });
-  const conn = await proc.connect();
-
-  // Push the idle stop back while the student is active, at most once a minute
-  let lastRenew = 0;
-  const active = () => {
-    if (Date.now() - lastRenew < 60_000) return;
-    lastRenew = Date.now();
-    keepAlive(sandboxName).catch((e) => console.error('keep-alive failed:', e?.message));
-  };
-
-  ready((input) => {
-    active();
-    if ('resize' in input) conn.resize(input.resize).catch(() => {});
-    else if ('data' in input) conn.write(input.data).catch(() => {});
-  });
-
-  let browserLeft = false;
-  ws.on('close', () => {
-    browserLeft = true;
-    conn.close().catch(() => {});
-    proc.signal('SIGHUP').catch(() => {}); // end the shell; the lab keeps running until it is idle
-  });
-
-  const decoder = new StringDecoder('utf8');
-  try {
-    for await (const event of conn) {
-      if (event.type === 'chunk' && event.data) {
-        const text = decoder.write(Buffer.from(event.data));
-        if (text && ws.readyState === ws.OPEN) ws.send(text);
-      } else if (event.type === 'exited') {
-        break;
-      }
-    }
-  } catch (e) {
-    // Closing the stream when the browser leaves ends this loop with an error; only report real failures
-    if (!browserLeft) throw e;
-  }
-  ws.close();
-}
 
 async function connectDocker(ws: WebSocket, containerId: string, token: string, ready: (h: (i: Input) => void) => void) {
   const container = docker.getContainer(containerId);

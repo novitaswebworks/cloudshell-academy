@@ -16,7 +16,10 @@ export function InteractiveTerminal({ lessonId, className = '' }: { lessonId: st
   const [isReady, setIsReady] = useState(false);
   const [isRestarting, setIsRestarting] = useState(false);
 
-  const initSession = async (force = false) => {
+  // Silent reconnects in a row; online, connections end every few minutes at the server's time limit
+  const reconnects = useRef(0);
+
+  const initSession = async (force = false, quiet = false) => {
     if (!xtermRef.current) return;
     const term = xtermRef.current;
 
@@ -26,7 +29,7 @@ export function InteractiveTerminal({ lessonId, className = '' }: { lessonId: st
       wsRef.current = null;
       previous?.close();
 
-      term.writeln(force ? '\r\n\x1b[33mHard resetting environment...\x1b[0m' : '\x1b[38;5;63mBooting learning environment...\x1b[0m');
+      if (!quiet) term.writeln(force ? '\r\n\x1b[33mHard resetting environment...\x1b[0m' : '\x1b[38;5;63mBooting learning environment...\x1b[0m');
       
       const res = await fetch('/api/session/start', {
         method: 'POST',
@@ -48,8 +51,12 @@ export function InteractiveTerminal({ lessonId, className = '' }: { lessonId: st
       ws.onopen = () => {
         // Tell the lab the real terminal size, or the shell wraps long commands at 80 columns
         ws.send('\u0000' + JSON.stringify({ cols: term.cols, rows: term.rows }));
-        term.clear();
-        term.writeln('\x1b[38;5;40mSystem ready. Connection secured.\x1b[0m\r\n');
+        reconnects.current = 0;
+        // A quiet reconnect keeps the screen: the lab re-attaches to the same shell
+        if (!quiet) {
+          term.clear();
+          term.writeln('\x1b[38;5;40mSystem ready. Connection secured.\x1b[0m\r\n');
+        }
         setIsReady(true);
         setIsRestarting(false);
       };
@@ -68,6 +75,13 @@ export function InteractiveTerminal({ lessonId, className = '' }: { lessonId: st
       ws.onclose = () => {
         // Ignore the close of a socket we replaced on purpose (restart / reconnect)
         if (wsRef.current !== ws) return;
+        // Reconnect by ourselves a few times (1s, 2s, 4s...) before asking the student
+        if (reconnects.current < 5) {
+          setIsReady(false);
+          const delay = 1000 * 2 ** reconnects.current++;
+          setTimeout(() => { if (wsRef.current === ws) initSession(false, true); }, delay);
+          return;
+        }
         term.writeln('\r\n\x1b[31mConnection lost.\x1b[0m Press \x1b[1mEnter\x1b[0m to reconnect.');
       };
     } catch (e) {

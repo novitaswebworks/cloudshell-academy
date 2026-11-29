@@ -15,12 +15,14 @@
     "test": "tsx --test src/lib/progress.test.ts src/lib/lessons.test.ts src/components/home/shellScript.test.ts src/components/tutorFormat.test.ts src/content/courses.test.mts",
     "build-labs": "docker build -t cloudshell-lab:1 labs",
     "test:labs": "node scripts/prove-lesson-checks.mjs",
-    "push-labs": "node scripts/push-labs.mjs"
+    "push-labs": "node scripts/push-labs.mjs",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@docker/sandboxes": "^0.53.0",
     "@prisma/client": "^5.22.0",
     "@tailwindcss/typography": "^0.5.19",
+    "@vercel/functions": "^3.12.0",
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/xterm": "^6.0.0",
     "bcrypt": "^6.0.0",
