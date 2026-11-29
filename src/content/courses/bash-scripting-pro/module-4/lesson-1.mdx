@@ -1,0 +1,45 @@
+---
+title: "Grep, Sed, and Awk"
+description: "Master the big three text processing tools in Linux."
+steps:
+  - id: "create-data"
+    title: "Create data"
+    description: "Create a file `data.txt` with some text inside it using `echo 'apple\\nbanana\\ncherry' > data.txt`."
+    expectedCommand: "cat data.txt"
+    validationCommand: "[ -f data.txt ]"
+  - id: "use-grep"
+    title: "Filter with grep"
+    description: "Use `grep` to find the word 'apple' in `data.txt`."
+    expectedCommand: "grep apple data.txt"
+    validationCommand: "grep apple data.txt > /dev/null"
+---
+
+# Text Processing Power-Ups
+
+Systems engineers spend a lot of time analyzing logs. The "Big Three" tools are essential.
+
+## Grep (Global Regular Expression Print)
+Used to search text for patterns.
+```bash
+# Find errors in a log file
+grep "ERROR" /var/log/syslog
+
+# Find errors, ignoring case
+grep -i "error" /var/log/syslog
+```
+
+## Sed (Stream Editor)
+Used primarily for find and replace operations.
+```bash
+# Replace 'foo' with 'bar' on every line
+sed 's/foo/bar/g' file.txt
+```
+
+## Awk
+A full programming language used for extracting fields/columns from structured data.
+```bash
+# Print the first and third columns of a CSV
+awk -F',' '{print $1, $3}' data.csv
+```
+
+<Terminal />

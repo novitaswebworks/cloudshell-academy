@@ -1,0 +1,70 @@
+---
+title: "The Juggler"
+steps:
+  - id: "run-background"
+    title: "Start a background process"
+    expectedCommand: "sleep 300 &"
+    validationCommand: "pgrep -f 'sleep 300'"
+  - id: "list-jobs"
+    title: "List all background jobs"
+    expectedCommand: "jobs"
+    ranCommand: "jobs"
+  - id: "bring-foreground"
+    title: "Bring the job to foreground"
+    expectedCommand: "fg %1"
+    ranCommand: "fg %1"
+---
+
+# Lesson 2: The Juggler (Background & Foreground)
+
+A DevOps engineer doesn't just run one command at a time — they juggle multiple processes like a circus performer. Understanding **foreground** and **background** processes is the key to multitasking in the terminal.
+
+### Foreground vs. Background
+
+*   **Foreground:** The command takes over your terminal. You can't type anything else until it finishes.
+*   **Background:** The command runs silently while you continue working.
+
+### The Magic Ampersand: `&`
+
+Add `&` at the end of any command to run it in the background:
+
+```bash
+sleep 300 &
+```
+
+This starts a 5-minute sleep timer without blocking your terminal.
+
+### Job Control Commands
+
+*   `jobs` — List all background jobs in the current session.
+*   `fg %1` — Bring job #1 back to the foreground.
+*   `bg %1` — Resume a paused job in the background.
+*   `Ctrl + Z` — Pause (suspend) the current foreground process.
+
+### The `nohup` Command
+
+When you close your terminal, all your background jobs die. To keep a process running even after logout:
+
+```bash
+nohup ./my-script.sh &
+```
+
+`nohup` = "No Hang Up". Essential for long-running deployments.
+
+<Terminal />
+
+### Mission Objective
+
+You need to run a long monitoring task while continuing to work:
+
+1.  **Start juggling:** Run `sleep 300 &` to create a background process.
+2.  **Check your act:** Run `jobs` to see it running in the background.
+3.  **Take control:** Bring it back to the foreground with `fg %1`.
+
+---
+
+<Quiz 
+  question="What does adding '&' at the end of a command do?"
+  options={["Runs the command as root", "Chains two commands together", "Runs the command in the background", "Stops the command immediately"]}
+  correctAnswer={2}
+/>

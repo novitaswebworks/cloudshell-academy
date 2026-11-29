@@ -1,0 +1,44 @@
+---
+title: "The Data Pipeline"
+steps:
+  - id: "redirect-output"
+    title: "Save the current date to a file"
+    expectedCommand: "date > today.txt"
+    validationCommand: "test -f today.txt && grep -E '[0-9]{4}' today.txt"
+  - id: "append-output"
+    title: "Append your username to the same file"
+    expectedCommand: "whoami >> today.txt"
+    validationCommand: "grep -E 'root' today.txt"
+  - id: "pipe-grep"
+    title: "Count how many files are in /etc"
+    expectedCommand: "ls /etc | wc -l"
+    ranCommand: "ls /etc | wc -l"
+---
+
+# Lesson 8: The Data Pipeline (Redirection & Pipes)
+
+In Linux, you can treat data like water in a pipe. You can catch it, save it in a bucket (file), or send it to another tool.
+
+### 1. The Bucket (`>`)
+The `>` symbol takes the output of a command and saves it into a file. **Warning:** It overwrites the file!
+
+### 2. The Add-on (`>>`)
+The `>>` symbol appends the output to the end of a file without deleting what's already there.
+
+### 3. The Pipe (`|`)
+The `|` symbol takes the output of the left command and sends it as input to the right command.
+
+<Terminal />
+
+### Mission Objective
+1. Save the current date to `today.txt` using `>`.
+2. Add your current username to the next line of `today.txt` using `>>`.
+3. Verify the contents using `cat today.txt`.
+
+---
+
+<Quiz 
+  question="Which symbol is used to send the output of one command to another?"
+  options={[">", ">>", "|", "&"]}
+  correctAnswer={2}
+/>

@@ -1,0 +1,44 @@
+---
+title: "Pushing to a Registry"
+description: "Complete the CD pipeline by pushing images to Docker Hub or GHCR."
+steps:
+  - id: "docker-login"
+    title: "Log in to a registry"
+    expectedCommand: "nano .github/workflows/docker.yml"
+    validationCommand: "actionlint .github/workflows/docker.yml && grep -q 'docker/login-action' .github/workflows/docker.yml"
+---
+
+# Pushing to a Registry (CD)
+
+Once your image is built and tested, you deploy it by pushing it to a Container Registry (like Docker Hub, AWS ECR, or GitHub Container Registry - GHCR).
+
+## Authentication
+Before you can push, you must log in. Use secrets to handle the credentials.
+
+```yaml
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          
+      - name: Build and Push
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: myusername/myapp:latest
+```
+
+This completes a full CI/CD pipeline: Code is pushed -> Tests are run -> If successful, Docker image is built -> Image is deployed to registry!
+
+### Your mission
+Extend `.github/workflows/docker.yml` with a `docker/login-action@v3` step that logs in with `${{ secrets.DOCKERHUB_USERNAME }}` and `${{ secrets.DOCKERHUB_TOKEN }}` before the build. The check runs `actionlint`, the standard linter for GitHub workflow files, so the file must be a complete, valid workflow (with `on:` and `jobs:`), not a single line.
+
+<Terminal />

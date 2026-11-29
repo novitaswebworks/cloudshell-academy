@@ -1,0 +1,54 @@
+---
+title: "The Isolation Chamber: Why Containers?"
+steps:
+  - id: "check-docker"
+    title: "Verify the Containment Engine"
+    expectedCommand: "docker --version"
+    validationCommand: "docker --version | grep 'Docker'"
+  - id: "docker-info"
+    title: "Full System Scan"
+    expectedCommand: "docker info"
+    ranCommand: "docker info"
+  - id: "run-hello"
+    title: "Launch a Test Subject"
+    expectedCommand: "docker run hello-world"
+    ranCommand: "docker run hello-world"
+---
+
+# The Isolation Chamber: Why Containers?
+
+Welcome, **Architect**. In the old days, software was unstable. You built it on your machine, but it crashed on the server. We call this the **"Snowflake Problem"**—every server was unique, fragile, and prone to breaking.
+
+Docker fixed this by inventing the **Isolation Chamber** (the Container).
+
+### Tactical Intel: The apartment analogy
+Imagine a massive apartment building. 
+*   **The Host OS** is the foundation and the plumbing.
+*   **A Container** is an apartment. It has its own walls, its own furniture, and its own rules. 
+*   The person in Apartment A doesn't care what the person in Apartment B is doing. If Apartment A's stove breaks, the whole building doesn't burn down.
+
+### Why Operatives use Docker:
+1.  **Impenetrable Walls:** Your app is locked away from the rest of the system.
+2.  **Rapid Deployment:** Launch a full web server in 0.5 seconds.
+3.  **Perfect Cloning:** If it runs in a container on your laptop, it **will** run on a satellite in orbit.
+
+### Mission Briefing
+We need to ensure the **Containment Engine** is online and ready for deployment.
+
+<Terminal />
+
+### Tactical Objectives
+1.  **Check Tools:** Run `docker --version` to see if the engine is responsive.
+2.  **Thermal Scan:** Run `docker info` to see the internal state of the engine.
+3.  **Deployment Test:** Run `docker run hello-world` to launch a tiny test subject and ensure isolation is working.
+
+---
+
+<Quiz 
+  question="What is the main advantage of an Isolation Chamber (Container)?"
+  options={["It makes code look prettier", "It runs identically everywhere", "It uses more electricity", "It only works on Windows"]}
+  correctAnswer={1}
+/>
+
+### Architect's Note
+Docker containers are not Virtual Machines. They are much lighter. While a VM takes minutes to boot, a container takes milliseconds. This speed is what makes modern DevOps possible.

@@ -1,0 +1,38 @@
+---
+title: "Using ENV Variables"
+description: "Learn how to use environment variables in workflows."
+steps:
+  - id: "add-env"
+    title: "Add an environment variable"
+    expectedCommand: "nano .github/workflows/main.yml"
+    validationCommand: "actionlint .github/workflows/main.yml && grep -q 'APP_NAME' .github/workflows/main.yml"
+---
+
+# Environment Variables
+
+Environment variables can be defined at the workflow, job, or step level using the `env` keyword.
+
+```yaml
+name: CI
+on: push
+
+# Workflow level ENV
+env:
+  APP_NAME: "MyApp"
+  NODE_ENV: "production"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print ENV
+        run: echo "Building $APP_NAME for $NODE_ENV"
+```
+
+## Contexts
+You can access variables dynamically using Context expressions like `${{ env.APP_NAME }}`. This is useful when passing variables to actions instead of shell commands.
+
+### Your mission
+In `.github/workflows/main.yml`, add an `env:` block that sets `APP_NAME` and a step that prints it with `run: echo "Deploying $APP_NAME"`. The check runs `actionlint`, the standard linter for GitHub workflow files, so the file must be a complete, valid workflow (with `on:` and `jobs:`), not a single line.
+
+<Terminal />

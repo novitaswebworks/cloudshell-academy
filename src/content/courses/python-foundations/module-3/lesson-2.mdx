@@ -1,0 +1,87 @@
+---
+title: "Lists, Dictionaries and Files"
+description: "Read a file, collect its lines into a list and count them with a dictionary."
+setup: |
+  cd /workspace
+  [ -f fruit.txt ] || printf 'banana\napple\ncherry\napple\nbanana\napple\nmango\ncherry\nbanana\napple\n' > fruit.txt
+steps:
+  - id: "read-file"
+    title: "Read fruit.txt and print how many lines it has"
+    expectedCommand: "python3 count.py"
+    validationCommand: "[ \"$(cd /workspace && python3 count.py 2>&1 | sed -n 1p)\" = \"lines: $(wc -l < /workspace/fruit.txt | tr -d ' ')\" ]"
+  - id: "count-each"
+    title: "Print how often each fruit appears, in alphabetical order"
+    expectedCommand: "python3 count.py"
+    validationCommand: "[ \"$(cd /workspace && python3 count.py 2>&1 | sed -n '2,$p')\" = \"$(sort /workspace/fruit.txt | uniq -c | awk '{print $2 \": \" $1}')\" ]"
+---
+
+# Lists, Dictionaries and Files
+
+Real programs work with lots of data. Python has two containers you will use constantly.
+
+## Lists
+
+A **list** holds values in order, inside square brackets:
+
+```python
+colours = ["red", "green", "blue"]
+print(colours[0])      # red  (counting starts at 0)
+print(len(colours))    # 3
+colours.append("pink") # add to the end
+```
+
+## Dictionaries
+
+A **dictionary** stores pairs: a **key** and its **value**. It is perfect for counting:
+
+```python
+ages = {"Ada": 36, "Alan": 41}
+print(ages["Ada"])     # 36
+ages["Grace"] = 85     # add a new pair
+```
+
+## Reading a file
+
+Your lab has a file called `fruit.txt` with one fruit per line. Take a look with `cat fruit.txt`. To read it in Python:
+
+```python
+with open("fruit.txt") as f:
+    lines = f.read().splitlines()
+```
+
+`lines` is now a list of strings, one per line. The `with` block closes the file for you when it finishes.
+
+## Counting with a dictionary
+
+```python
+counts = {}
+for fruit in lines:
+    counts[fruit] = counts.get(fruit, 0) + 1
+```
+
+`counts.get(fruit, 0)` returns the current count, or 0 the first time a fruit is seen.
+
+## Your task
+
+Write `count.py` that prints, in this exact format:
+
+```text
+lines: 10
+apple: 4
+banana: 3
+cherry: 2
+mango: 1
+```
+
+- The first line is the number of lines in the file.
+- Then one line per fruit, in **alphabetical** order. `sorted(counts)` gives you the keys sorted.
+
+The check compares your output with the real file, so read the file rather than typing the numbers in.
+
+<Terminal />
+
+<Quiz
+  question="What does counts.get('kiwi', 0) return if kiwi is not in the dictionary?"
+  options={["An error", "None", "0", "kiwi"]}
+  correctAnswer={2}
+/>

@@ -1,0 +1,41 @@
+---
+title: "Workflows and Events"
+description: "Understand how GitHub Actions are triggered."
+steps:
+  - id: "create-workflow-dir"
+    title: "Create workflow directory"
+    description: "Create the directory `.github/workflows` using `mkdir -p .github/workflows`."
+    expectedCommand: "mkdir -p .github/workflows"
+    validationCommand: "[ -d .github/workflows ]"
+  - id: "create-workflow"
+    title: "Create workflow file"
+    description: "Inside `.github/workflows`, create `main.yml` with `on: push`."
+    expectedCommand: "echo 'on: push' > .github/workflows/main.yml"
+    validationCommand: "grep -q 'on: push' .github/workflows/main.yml"
+---
+
+# Workflows and Events
+
+A **Workflow** is an automated procedure added to your repository. They live in `.github/workflows/` and must be YAML files.
+
+## Events (Triggers)
+Workflows are triggered by **events**. The `on` keyword defines what event triggers the workflow.
+
+```yaml
+# Trigger on every push to the repo
+on: push
+
+# Trigger only on pushes to the main branch
+on:
+  push:
+    branches:
+      - main
+
+# Trigger on Pull Requests
+on: pull_request
+
+# Trigger manually via a button in the GitHub UI
+on: workflow_dispatch
+```
+
+<Terminal />

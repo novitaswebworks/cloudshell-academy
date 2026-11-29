@@ -1,0 +1,40 @@
+---
+title: "Variables & Environments"
+description: "Understand how to declare, use, and export variables in bash."
+steps:
+  - id: "declare-var"
+    title: "Declare a variable"
+    description: "Create a script called `vars.sh` that declares `NAME='DevOps'` and prints `Hello $NAME`."
+    expectedCommand: "cat vars.sh"
+    validationCommand: "grep -q 'NAME=' vars.sh && grep -q 'Hello $NAME' vars.sh"
+  - id: "run-vars"
+    title: "Run the script"
+    description: "Make it executable and run it to see the output."
+    expectedCommand: "./vars.sh"
+    validationCommand: "[ -x vars.sh ] && ./vars.sh | grep -q 'Hello DevOps'"
+---
+
+# Variables in Bash
+
+Variables store data that you can use later in your script.
+
+## Rules of Variables
+1. **NO SPACES** around the equals sign!
+   - Correct: `NAME="Alice"`
+   - Incorrect: `NAME = "Alice"`
+2. Reference variables using the `$` symbol.
+
+```bash
+#!/bin/bash
+USER_NAME="Student"
+echo "Welcome, $USER_NAME!"
+```
+
+## Environmental Variables
+You can `export` a variable to make it available to child processes (like other scripts or programs you run from this script).
+
+```bash
+export APP_ENV="production"
+```
+
+<Terminal />

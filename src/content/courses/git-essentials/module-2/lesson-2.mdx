@@ -1,0 +1,95 @@
+---
+title: "The Undo Button"
+steps:
+  - id: "unstage-file"
+    title: "Unstage a file"
+    expectedCommand: "git restore --staged readme.txt"
+    ranCommand: "git restore --staged readme.txt"
+  - id: "discard-changes"
+    title: "Discard changes to a file"
+    expectedCommand: "git restore readme.txt"
+    ranCommand: "git restore readme.txt"
+  - id: "revert-commit"
+    title: "Revert the last commit"
+    expectedCommand: "git revert HEAD --no-edit"
+    validationCommand: "git log --oneline | head -1 | grep 'Revert'"
+---
+
+# Lesson 2: The Undo Button
+
+Everyone makes mistakes. The true power of Git is not just saving history — it's **undoing mistakes** safely. Git has multiple "undo" tools, each for a different situation.
+
+### The Undo Toolbox
+
+```
+Situation                          →  Solution
+───────────────────────────────────────────────────
+Staged a file by accident          →  git restore --staged <file>
+Want to discard local changes      →  git restore <file>
+Committed but want to undo         →  git revert <commit>
+Need to go back to a past state    →  git reset <commit>
+```
+
+### 1. Unstaging: `git restore --staged`
+
+You ran `git add` on a file you didn't mean to stage. Remove it from staging without losing your changes:
+
+```bash
+git restore --staged readme.txt
+```
+
+The file goes back to "modified" status — your edits are safe.
+
+### 2. Discarding Changes: `git restore`
+
+You made changes to a file and want to throw them away entirely:
+
+```bash
+git restore readme.txt
+```
+
+⚠️ **Warning:** This is destructive! The changes are gone forever. There's no undo for the undo.
+
+### 3. Reverting a Commit: `git revert`
+
+You committed something bad. `git revert` creates a **new commit** that undoes the changes — without erasing history.
+
+```bash
+git revert HEAD              # Undo the most recent commit
+git revert abc123            # Undo a specific commit
+```
+
+This is the **safe** way to undo in a shared repository.
+
+### 4. Resetting (Advanced): `git reset`
+
+`git reset` moves the branch pointer backward. It comes in three flavors:
+
+| Mode | Command | Effect |
+|------|---------|--------|
+| **Soft** | `git reset --soft HEAD~1` | Undo commit, keep changes staged |
+| **Mixed** | `git reset HEAD~1` | Undo commit, keep changes in working dir |
+| **Hard** | `git reset --hard HEAD~1` | ⚠️ Undo commit AND delete all changes |
+
+> **Rule of Thumb:** Use `revert` for shared branches. Use `reset` only on your personal branches.
+
+<Terminal />
+
+### Mission Objective
+
+Practice your undo skills:
+
+1.  **Unstage:** Run `git restore --staged readme.txt` to remove a file from staging.
+2.  **Discard:** Run `git restore readme.txt` to throw away local changes.
+3.  **Revert:** Run `git revert HEAD --no-edit` to safely undo the last commit.
+
+---
+
+<Quiz 
+  question="Which command safely undoes a commit without erasing history?"
+  options={["git reset --hard", "git delete", "git revert", "git restore"]}
+  correctAnswer={2}
+/>
+
+### DevOps Scenario
+In a CI/CD pipeline, if a bad commit gets deployed to production, you `git revert` it immediately. This creates a clean undo that everyone can see in the history — no confusion, no deleted evidence.

@@ -1,0 +1,38 @@
+---
+title: "Linting and Formatting"
+description: "Enforce code quality standards automatically."
+steps:
+  - id: "add-lint"
+    title: "Add a lint step"
+    expectedCommand: "nano .github/workflows/test.yml"
+    validationCommand: "actionlint .github/workflows/test.yml && grep -q 'npm run lint' .github/workflows/test.yml"
+---
+
+# Linting and Code Quality
+
+Tests check if your code *works*. Linting checks if your code is *written well*.
+
+It's best practice to run linters (like ESLint, Flake8) and formatters (like Prettier) in your CI pipeline.
+
+```yaml
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - run: npm ci
+      
+      - name: Check Formatting
+        run: npm run format:check
+        
+      - name: Run Linter
+        run: npm run lint
+```
+
+Many teams use tools like SonarQube or Snyk in their CI pipelines to automatically scan for security vulnerabilities as part of the linting process!
+
+### Your mission
+Add a step to `.github/workflows/test.yml` that runs `npm run lint` before the tests, so style errors fail the build early. The check runs `actionlint`, the standard linter for GitHub workflow files, so the file must be a complete, valid workflow (with `on:` and `jobs:`), not a single line.
+
+<Terminal />

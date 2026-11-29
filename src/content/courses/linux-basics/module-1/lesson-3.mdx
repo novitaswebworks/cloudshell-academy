@@ -1,0 +1,50 @@
+---
+title: "File Surgery: Modifying Reality"
+setup: |
+  cd /workspace
+  [ -f app.log ] || [ -f logs/app.log ] || printf '2026-11-29 09:00:01 INFO server started\n2026-11-29 09:05:33 ERROR database connection refused\n2026-11-29 09:05:43 INFO database connected\n2026-11-29 09:44:17 ERROR payment service timeout\n' > app.log
+steps:
+  - id: "create-logs"
+    title: "Create a Tactical Ops Room"
+    expectedCommand: "mkdir logs"
+    validationCommand: "test -d logs"
+  - id: "move-file"
+    title: "Relocate Intel to the Ops Room"
+    expectedCommand: "mv app.log logs/"
+    validationCommand: "test -f logs/app.log && test ! -f app.log"
+  - id: "find-error"
+    title: "Scan for System Breaches"
+    expectedCommand: "grep 'ERROR' logs/app.log"
+    ranCommand: "grep 'ERROR' logs/app.log"
+---
+
+# File Surgery: Modifying Reality
+
+Being an operative isn't just about looking. It's about acting. You need to know how to move, copy, and scan data with precision.
+
+### The Surgical Kit
+*   `mkdir`: Build a new structure (Directory).
+*   `mv`: Move or rename your cargo.
+*   `cp`: Clone data (Copy).
+*   `grep`: The sonic scanner. It finds text in a sea of data.
+
+### Mission Briefing
+A messy asset left an `app.log` file in the open. If an enemy finds it, our mission is compromised. We need to move it to a secure location and scan for any system "breaches" (errors).
+
+<Terminal />
+
+### Tactical Objectives
+1.  **Build a Vault:** Create a folder named `logs`.
+2.  **Relocate Cargo:** Move the `app.log` file into your new `logs` folder.
+3.  **Perform a Scan:** Use `grep "ERROR" logs/app.log` to see if the system was breached.
+
+---
+
+<Quiz 
+  question="Which command is used to CLONE a file into a new location?"
+  options={["mv", "cp", "rm", "mkdir"]}
+  correctAnswer={1}
+/>
+
+### Tactical Intel
+In the field, `grep` is your best friend. If you’re looking for a needle in a haystack, `grep` is the magnet. Use it to find IP addresses, passwords, or error codes in massive log files.

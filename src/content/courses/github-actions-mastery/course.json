@@ -1,0 +1,130 @@
+{
+  "slug": "github-actions-mastery",
+  "title": "Pipeline Pilot: The CI/CD Flight Manual",
+  "description": "Strap in. Automate your delivery, build robust pipelines, and launch your code into production with zero-manual intervention. You are the pilot now.",
+  "published": true,
+  "modules": [
+    {
+      "slug": "github-module-1",
+      "title": "Altitude 1: Flight Fundamentals",
+      "order": 1,
+      "lessons": [
+        {
+          "slug": "github-1-1",
+          "title": "Clear for Takeoff: What is CI/CD?",
+          "order": 1,
+          "file": "github-actions-mastery/module-1/lesson-1.mdx"
+        },
+        {
+          "slug": "github-1-2",
+          "title": "The Flight Plan: YAML Basics",
+          "order": 2,
+          "file": "github-actions-mastery/module-1/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "github-module-2",
+      "title": "Altitude 2: Auto-Pilot (Workflows)",
+      "order": 2,
+      "lessons": [
+        {
+          "slug": "github-2-1",
+          "title": "Flight Path: Events & Triggers",
+          "order": 1,
+          "file": "github-actions-mastery/module-2/lesson-1.mdx"
+        },
+        {
+          "slug": "github-2-2",
+          "title": "The Mission Log: Steps & Actions",
+          "order": 2,
+          "file": "github-actions-mastery/module-2/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "github-module-3",
+      "title": "Altitude 3: Stealth Mode (Secrets)",
+      "order": 3,
+      "lessons": [
+        {
+          "slug": "github-3-1",
+          "title": "Encrypted Cargo: Managing Secrets",
+          "order": 1,
+          "file": "github-actions-mastery/module-3/lesson-1.mdx"
+        },
+        {
+          "slug": "github-3-2",
+          "title": "Environment Beacon: ENV Variables",
+          "order": 2,
+          "file": "github-actions-mastery/module-3/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "github-module-4",
+      "title": "Altitude 4: Structural Integrity (Testing)",
+      "order": 4,
+      "lessons": [
+        {
+          "slug": "github-4-1",
+          "title": "Pressure Test: Unit Testing",
+          "order": 1,
+          "file": "github-actions-mastery/module-4/lesson-1.mdx"
+        },
+        {
+          "slug": "github-4-2",
+          "title": "Aerodynamics: Linting & Formatting",
+          "order": 2,
+          "file": "github-actions-mastery/module-4/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "github-module-5",
+      "title": "Altitude 5: Cargo Delivery (Deployment)",
+      "order": 5,
+      "lessons": [
+        {
+          "slug": "github-5-1",
+          "title": "The Container Ship: Building Docker Images",
+          "order": 1,
+          "file": "github-actions-mastery/module-5/lesson-1.mdx"
+        },
+        {
+          "slug": "github-5-2",
+          "title": "Dropping Payload: Pushing to Registry",
+          "order": 2,
+          "file": "github-actions-mastery/module-5/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "github-module-6",
+      "title": "Altitude 6: Fleet Formations (Advanced)",
+      "order": 6,
+      "lessons": [
+        {
+          "slug": "github-6-1",
+          "title": "The Matrix: Cross-Platform Testing",
+          "order": 1,
+          "file": "github-actions-mastery/module-6/lesson-1.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "github-module-7",
+      "title": "Altitude 7: Secure Landing (CD)",
+      "order": 7,
+      "lessons": [
+        {
+          "slug": "github-7-1",
+          "title": "The Safe Zone: Environments & Gates",
+          "order": 1,
+          "file": "github-actions-mastery/module-7/lesson-1.mdx"
+        }
+      ]
+    }
+  ],
+  "logoUrl": "https://cdn.simpleicons.org/githubactions/white"
+}

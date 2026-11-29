@@ -1,0 +1,99 @@
+---
+title: "The Compressor"
+steps:
+  - id: "create-archive"
+    title: "Create a tar archive"
+    expectedCommand: "tar -czf backup.tar.gz /etc/hostname /etc/os-release"
+    validationCommand: "test -f backup.tar.gz"
+  - id: "list-archive"
+    title: "List the contents of the archive"
+    expectedCommand: "tar -tzf backup.tar.gz"
+    ranCommand: "tar -tzf backup.tar.gz"
+  - id: "extract-archive"
+    title: "Extract the archive"
+    expectedCommand: "tar -xzf backup.tar.gz"
+    ranCommand: "tar -xzf backup.tar.gz"
+---
+
+# Lesson 2: The Compressor (Archives & Backups)
+
+Servers generate mountains of data — logs, configs, databases. You need to **compress**, **archive**, and **transfer** these efficiently. Master the art of squeezing files and you'll save bandwidth, storage, and time.
+
+### `tar` — The Tape Archiver
+
+`tar` bundles multiple files into a single archive. Combined with compression, it's the standard backup tool.
+
+**Creating Archives:**
+```bash
+tar -czf archive.tar.gz folder/     # Create compressed archive
+tar -cf archive.tar folder/         # Create without compression
+```
+
+**Reading Archives:**
+```bash
+tar -tzf archive.tar.gz             # List contents without extracting
+```
+
+**Extracting Archives:**
+```bash
+tar -xzf archive.tar.gz             # Extract to current directory
+tar -xzf archive.tar.gz -C /tmp/    # Extract to a specific directory
+```
+
+### Decoding the Flags
+
+| Flag | Meaning |
+|------|---------|
+| `-c` | **C**reate a new archive |
+| `-x` | E**x**tract files from archive |
+| `-t` | Lis**t** contents of archive |
+| `-z` | Use g**z**ip compression |
+| `-f` | Specify the **f**ilename |
+| `-v` | **V**erbose (show progress) |
+
+### Other Compression Tools
+
+| Tool | Extension | Best For |
+|------|-----------|----------|
+| `gzip` | `.gz` | Fast compression, standard Linux |
+| `bzip2` | `.bz2` | Better compression, slower |
+| `zip/unzip` | `.zip` | Cross-platform compatibility |
+| `xz` | `.xz` | Best compression ratio |
+
+```bash
+gzip large_log.txt              # Compresses → large_log.txt.gz
+gunzip large_log.txt.gz         # Decompresses back
+zip backup.zip file1 file2      # Create zip archive
+unzip backup.zip                # Extract zip
+```
+
+### Backup Strategy
+
+A simple daily backup script:
+```bash
+#!/bin/bash
+DATE=$(date +%Y-%m-%d)
+tar -czf "/backups/server-$DATE.tar.gz" /etc /var/log /home
+echo "Backup created: server-$DATE.tar.gz"
+```
+
+<Terminal />
+
+### Mission Objective
+
+Practice archiving and restoring data:
+
+1.  **Pack it up:** Create a compressed archive with `tar -czf backup.tar.gz /etc/hostname /etc/os-release`.
+2.  **Inspect it:** List the archive contents with `tar -tzf backup.tar.gz`.
+3.  **Unpack it:** Extract the archive with `tar -xzf backup.tar.gz`.
+
+---
+
+<Quiz 
+  question="What does the '-z' flag in tar do?"
+  options={["Extracts files", "Adds verbose output", "Uses gzip compression", "Creates a new archive"]}
+  correctAnswer={2}
+/>
+
+### Pro Tip
+Combine your backup script with a **cron job** (from the previous module) to create automatic nightly backups. Add `find /backups -mtime +30 -delete` to clean up archives older than 30 days!

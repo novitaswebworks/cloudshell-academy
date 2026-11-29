@@ -1,0 +1,33 @@
+---
+title: "Building Docker Images"
+description: "Use GitHub Actions to build Docker containers."
+steps:
+  - id: "docker-build"
+    title: "Build an image in CI"
+    expectedCommand: "nano .github/workflows/docker.yml"
+    validationCommand: "actionlint .github/workflows/docker.yml && grep -q 'docker build' .github/workflows/docker.yml"
+---
+
+# Building Docker in CI
+
+GitHub Actions runners (like `ubuntu-latest`) come with Docker pre-installed!
+
+This means you can run standard Docker commands directly in your `run` steps.
+
+```yaml
+jobs:
+  build-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Build the Docker image
+        run: docker build -t myapp:latest .
+```
+
+Alternatively, Docker provides official Actions (`docker/build-push-action@v5`) which offer advanced features like caching layers using GitHub Actions cache to drastically speed up build times.
+
+### Your mission
+Create `.github/workflows/docker.yml`: on `push` to `main`, check out the code and run `docker build -t myapp:${{ github.sha }} .` The check runs `actionlint`, the standard linter for GitHub workflow files, so the file must be a complete, valid workflow (with `on:` and `jobs:`), not a single line.
+
+<Terminal />

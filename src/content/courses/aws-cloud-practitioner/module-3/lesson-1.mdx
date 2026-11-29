@@ -1,0 +1,43 @@
+---
+title: "Launching Your First EC2 Instance"
+steps:
+  - id: "create-keypair"
+    title: "Create an EC2 Key Pair"
+    expectedCommand: "aws ec2 create-key-pair --key-name my-key"
+    validationCommand: "aws ec2 describe-key-pairs --key-names my-key"
+  - id: "create-sg"
+    title: "Create a Security Group"
+    expectedCommand: "aws ec2 create-security-group --group-name web-sg --description 'web server sg'"
+    validationCommand: "aws ec2 describe-security-groups --group-names web-sg"
+  - id: "run-instance"
+    title: "Launch the Instance"
+    expectedCommand: "aws ec2 run-instances --image-id ami-df5de720 --count 1 --instance-type t2.micro --key-name my-key --security-groups web-sg"
+    validationCommand: "aws ec2 describe-instances --filters 'Name=instance-state-name,Values=running,pending'"
+---
+
+# Module 3: EC2 & Compute Fundamentals
+
+Welcome to the heart of AWS! **EC2 (Elastic Compute Cloud)** is where you rent virtual servers.
+
+### The Mission
+Your goal is to launch a virtual server (Instance) that is ready to host a website.
+
+### Step 1: Security First
+In AWS, instances are locked down by default. We need a **Key Pair** to log in later.
+Run: `aws ec2 create-key-pair --key-name my-key`
+
+### Step 2: The Virtual Firewall
+A **Security Group** acts as a virtual firewall. Let's create one for our web server.
+Run: `aws ec2 create-security-group --group-name web-sg --description "web server sg"`
+
+### Step 3: Ignition!
+Now, let's launch the server using an AMI (Amazon Machine Image).
+Run: `aws ec2 run-instances --image-id ami-df5de720 --count 1 --instance-type t2.micro --key-name my-key --security-groups web-sg`
+
+<Terminal />
+
+<Quiz 
+  question="What does 'EC2' stand for?"
+  options={["Easy Cloud Compute", "Elastic Compute Cloud", "Electronic Computer Center", "Estimated Cost Center"]}
+  correctAnswer={1}
+/>

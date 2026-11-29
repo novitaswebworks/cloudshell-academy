@@ -1,0 +1,41 @@
+---
+title: "The App Store of Linux"
+steps:
+  - id: "update-cache"
+    title: "Update the package list"
+    expectedCommand: "apt-get update"
+    ranCommand: "apt-get update"
+  - id: "install-cowsay"
+    title: "Install the cowsay utility"
+    expectedCommand: "apt-get install -y cowsay"
+    validationCommand: "which cowsay"
+---
+
+# Lesson 6: The App Store of Linux (Package Management)
+
+In DevOps, you'll constantly need to install new software—web servers, databases, or monitoring tools. In Ubuntu/Debian, we use a tool called `apt`.
+
+### Why not just download an .exe?
+Linux uses **Repositories**. Think of it like a secure, verified App Store for servers. You don't "find" software on random websites; you ask the system to fetch it for you.
+
+### Key Commands
+*   `apt update`: Refreshes the list of available software.
+*   `apt install`: Downloads and installs a tool.
+*   `apt remove`: Uninstalls a tool.
+
+<Terminal />
+
+### Mission Objective
+Your team wants a fun way to display server status. Install the `cowsay` utility. 
+
+1.  First, run `apt-get update` to refresh your list.
+2.  Then, install the tool: `apt-get install -y cowsay`.
+3.  Once done, try running it: `/usr/games/cowsay "I am a DevOps pro!"`
+
+---
+
+<Quiz 
+  question="Which command is used to get the latest version info of all packages?"
+  options={["apt upgrade", "apt update", "apt install", "apt search"]}
+  correctAnswer={1}
+/>

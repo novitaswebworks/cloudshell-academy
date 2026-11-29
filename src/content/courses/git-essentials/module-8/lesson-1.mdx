@@ -1,0 +1,121 @@
+---
+title: "The Gatekeeper"
+steps:
+  - id: "create-gitignore"
+    title: "Create a .gitignore file"
+    expectedCommand: "echo 'node_modules/\n.env\n*.log\n.DS_Store' > .gitignore"
+    validationCommand: "test -f .gitignore"
+  - id: "check-ignored"
+    title: "Verify a file is being ignored"
+    expectedCommand: "git status --ignored"
+    ranCommand: "git status --ignored"
+  - id: "remove-tracked"
+    title: "Stop tracking a file that was already committed"
+    expectedCommand: "git rm --cached .env"
+    ranCommand: "git rm --cached .env"
+---
+
+# Lesson 1: The Gatekeeper (.gitignore & Secrets)
+
+Not everything belongs in Git. **Passwords**, **API keys**, **build artifacts**, and **dependency folders** should never be committed. The `.gitignore` file is your gatekeeper — it tells Git which files to ignore.
+
+### Why .gitignore Matters
+
+| Never Commit | Why |
+|--------------|-----|
+| `.env` files | Contains secrets (API keys, passwords) |
+| `node_modules/` | Thousands of files, can be reinstalled |
+| `*.log` | Generated output, not source code |
+| `.DS_Store` | macOS system files |
+| `build/`, `dist/` | Compiled output, can be regenerated |
+| `*.pyc`, `__pycache__/` | Python compiled bytecode |
+
+### Creating a .gitignore
+
+Create a file named `.gitignore` in your project root:
+
+```bash
+# Dependencies
+node_modules/
+vendor/
+
+# Environment & Secrets
+.env
+.env.local
+*.key
+
+# Build output
+dist/
+build/
+*.o
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+```
+
+### Pattern Syntax
+
+| Pattern | Matches |
+|---------|---------|
+| `*.log` | All `.log` files everywhere |
+| `/build` | Only the `build` folder in root |
+| `build/` | Any folder named `build` anywhere |
+| `!important.log` | Exception: DO track this file |
+| `docs/**/*.pdf` | All PDFs inside docs and subdirs |
+
+### The .env Problem
+
+The most common security mistake: committing a `.env` file with real credentials.
+
+```bash
+# ❌ WRONG: This is now in Git history FOREVER
+git add .env
+git commit -m "Add config"
+
+# ✅ RIGHT: Add to .gitignore FIRST
+echo '.env' >> .gitignore
+git add .gitignore
+git commit -m "Ignore .env file"
+```
+
+### Already Committed a Secret?
+
+If you accidentally committed a file that should be ignored:
+
+```bash
+# Remove from Git tracking (file stays on disk)
+git rm --cached .env
+echo '.env' >> .gitignore
+git add .gitignore
+git commit -m "Remove .env from tracking"
+```
+
+⚠️ **Warning:** The secret is still in your Git history! For public repos, you must rotate the credentials AND use tools like **BFG Repo Cleaner** to purge the history.
+
+<Terminal />
+
+### Mission Objective
+
+Set up your project's security gates:
+
+1.  **Create the gate:** Run `echo 'node_modules/\n.env\n*.log\n.DS_Store' > .gitignore`.
+2.  **Verify:** Run `git status --ignored` to confirm files are being ignored.
+3.  **Fix a mistake:** Run `git rm --cached .env` to stop tracking a secret file.
+
+---
+
+<Quiz 
+  question="If you accidentally committed a .env file, what should you do FIRST?"
+  options={["Delete the repository", "Run 'git rm --cached .env' and rotate credentials", "Just add .env to .gitignore", "Nothing, it will be fine"]}
+  correctAnswer={1}
+/>

@@ -1,0 +1,97 @@
+---
+title: "The Server Setup"
+steps:
+  - id: "create-app-dir"
+    title: "Create the application directory structure"
+    expectedCommand: "mkdir -p /opt/webapp/{public,logs,config}"
+    validationCommand: "test -d /opt/webapp/public && test -d /opt/webapp/logs && test -d /opt/webapp/config"
+  - id: "create-config"
+    title: "Create a configuration file"
+    expectedCommand: "echo 'PORT=8080\nENV=production' > /opt/webapp/config/app.env"
+    validationCommand: "test -f /opt/webapp/config/app.env"
+  - id: "set-permissions"
+    title: "Lock down the config with proper permissions"
+    expectedCommand: "chmod 600 /opt/webapp/config/app.env"
+    validationCommand: "stat -c '%a' /opt/webapp/config/app.env | grep 600"
+  - id: "create-startup"
+    title: "Create a startup script"
+    expectedCommand: "echo '#!/bin/bash\necho Server starting on port 8080\necho $(date) >> /opt/webapp/logs/startup.log' > /opt/webapp/start.sh && chmod +x /opt/webapp/start.sh"
+    validationCommand: "test -x /opt/webapp/start.sh"
+  - id: "launch"
+    title: "Run your startup script"
+    expectedCommand: "/opt/webapp/start.sh"
+    validationCommand: "test -f /opt/webapp/logs/startup.log"
+---
+
+# Lesson 1: The Server Setup (Capstone Part 1)
+
+Congratulations — you've learned all the individual tools. Now it's time to **put everything together**. In this mission, you'll set up a web application server from scratch, exactly like a DevOps engineer would on Day 1.
+
+### The Scenario
+
+CloudCorp is launching a new microservice. Your job:
+1.  Create the directory structure.
+2.  Configure the application.
+3.  Set proper security permissions.
+4.  Write a startup script.
+5.  Launch it!
+
+### Step 1: Directory Structure
+
+Every professional project follows a standard layout:
+
+```
+/opt/webapp/
+├── public/      → Static files served to users
+├── logs/        → Application log files
+├── config/      → Configuration and secrets
+└── start.sh     → Startup script
+```
+
+The `-p` flag in `mkdir` creates parent directories automatically:
+```bash
+mkdir -p /opt/webapp/{public,logs,config}
+```
+
+### Step 2: Configuration
+
+Store settings in environment files, not hardcoded in scripts:
+```bash
+echo 'PORT=8080\nENV=production' > /opt/webapp/config/app.env
+```
+
+### Step 3: Security
+
+Config files often contain secrets (API keys, database passwords). Lock them down:
+```bash
+chmod 600 /opt/webapp/config/app.env   # Only owner can read/write
+```
+
+### Step 4: Startup Script
+
+Combine everything into an automated launch sequence:
+```bash
+#!/bin/bash
+echo "Server starting on port 8080"
+echo "$(date)" >> /opt/webapp/logs/startup.log
+```
+
+<Terminal />
+
+### Mission Objective
+
+Build and launch your server step by step:
+
+1.  **Lay the foundation:** Create the directory structure with `mkdir -p /opt/webapp/{public,logs,config}`.
+2.  **Configure:** Create the config file with `echo 'PORT=8080\nENV=production' > /opt/webapp/config/app.env`.
+3.  **Secure:** Lock down the config with `chmod 600 /opt/webapp/config/app.env`.
+4.  **Automate:** Create and arm the startup script.
+5.  **Launch!** Run your startup script.
+
+---
+
+<Quiz 
+  question="Why do we use 'chmod 600' on configuration files containing secrets?"
+  options={["To make the file executable", "To allow everyone to read it", "To restrict access to only the file owner", "To delete the file after reading"]}
+  correctAnswer={2}
+/>

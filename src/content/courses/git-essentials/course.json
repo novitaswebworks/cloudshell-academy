@@ -1,0 +1,174 @@
+{
+  "slug": "git-essentials",
+  "title": "Timeline Architect: Mastering the Time Machine",
+  "description": "Rewrite history. Branch the multiverse. Become the master of time and space in your codebase. Control every version of reality.",
+  "published": true,
+  "modules": [
+    {
+      "slug": "git-module-1",
+      "title": "Protocol 1: Anchoring Reality",
+      "order": 1,
+      "lessons": [
+        {
+          "slug": "git-1-1",
+          "title": "The First Anchor: git init",
+          "order": 1,
+          "file": "git-essentials/module-1/lesson-1.mdx"
+        },
+        {
+          "slug": "git-1-2",
+          "title": "The Snapshot: git commit",
+          "order": 2,
+          "file": "git-essentials/module-1/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "git-module-2",
+      "title": "Protocol 2: Forensic Analysis",
+      "order": 2,
+      "lessons": [
+        {
+          "slug": "git-2-1",
+          "title": "The Detective: git log",
+          "order": 1,
+          "file": "git-essentials/module-2/lesson-1.mdx"
+        },
+        {
+          "slug": "git-2-2",
+          "title": "The Undo Button: git reset",
+          "order": 2,
+          "file": "git-essentials/module-2/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "git-module-3",
+      "title": "Protocol 3: Branching Multiverses",
+      "order": 3,
+      "lessons": [
+        {
+          "slug": "git-3-1",
+          "title": "The Parallel Universe: Creating Branches",
+          "order": 1,
+          "file": "git-essentials/module-3/lesson-1.mdx"
+        },
+        {
+          "slug": "git-3-2",
+          "title": "Merging Realities: git merge",
+          "order": 2,
+          "file": "git-essentials/module-3/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "git-module-4",
+      "title": "Protocol 4: Crisis Management",
+      "order": 4,
+      "lessons": [
+        {
+          "slug": "git-4-1",
+          "title": "The Negotiator: Handling Conflicts",
+          "order": 1,
+          "file": "git-essentials/module-4/lesson-1.mdx"
+        },
+        {
+          "slug": "git-4-2",
+          "title": "The Peacekeeper: Clean Merges",
+          "order": 2,
+          "file": "git-essentials/module-4/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "git-module-5",
+      "title": "Protocol 5: Off-World Storage",
+      "order": 5,
+      "lessons": [
+        {
+          "slug": "git-5-1",
+          "title": "The Cloud Vault: git remote",
+          "order": 1,
+          "file": "git-essentials/module-5/lesson-1.mdx"
+        },
+        {
+          "slug": "git-5-2",
+          "title": "Syncing Timelines: push & pull",
+          "order": 2,
+          "file": "git-essentials/module-5/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "git-module-6",
+      "title": "Protocol 6: Allied Operations",
+      "order": 6,
+      "lessons": [
+        {
+          "slug": "git-6-1",
+          "title": "The Request: Pull Requests",
+          "order": 1,
+          "file": "git-essentials/module-6/lesson-1.mdx"
+        },
+        {
+          "slug": "git-6-2",
+          "title": "Intel Review: Code Reviews",
+          "order": 2,
+          "file": "git-essentials/module-6/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "git-module-7",
+      "title": "Protocol 7: Deep Chronology",
+      "order": 7,
+      "lessons": [
+        {
+          "slug": "git-7-1",
+          "title": "The Cherry Picker: Selective History",
+          "order": 1,
+          "file": "git-essentials/module-7/lesson-1.mdx"
+        },
+        {
+          "slug": "git-7-2",
+          "title": "The Archaeologist: git bisect",
+          "order": 2,
+          "file": "git-essentials/module-7/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "git-module-8",
+      "title": "Protocol 8: Code Ethics",
+      "order": 8,
+      "lessons": [
+        {
+          "slug": "git-8-1",
+          "title": "The Gatekeeper: Branch Protection",
+          "order": 1,
+          "file": "git-essentials/module-8/lesson-1.mdx"
+        },
+        {
+          "slug": "git-8-2",
+          "title": "The Craftsman: Conventional Commits",
+          "order": 2,
+          "file": "git-essentials/module-8/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "git-module-9",
+      "title": "Protocol 9: Automated Sentinels",
+      "order": 9,
+      "lessons": [
+        {
+          "slug": "git-9-1",
+          "title": "Automating with Git Hooks",
+          "order": 1,
+          "file": "git-essentials/module-9/lesson-1.mdx"
+        }
+      ]
+    }
+  ],
+  "logoUrl": "https://cdn.simpleicons.org/git/white"
+}

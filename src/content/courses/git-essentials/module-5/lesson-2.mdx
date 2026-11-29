@@ -1,0 +1,118 @@
+---
+title: "The Sync"
+steps:
+  - id: "fetch-changes"
+    title: "Fetch changes from remote without merging"
+    expectedCommand: "git fetch origin"
+    ranCommand: "git fetch origin"
+  - id: "compare-remote"
+    title: "Compare local and remote branches"
+    expectedCommand: "git log main..origin/main --oneline"
+    ranCommand: "git log main..origin/main --oneline"
+  - id: "pull-rebase"
+    title: "Pull with rebase for clean history"
+    expectedCommand: "git pull --rebase origin main"
+    ranCommand: "git pull --rebase origin main"
+---
+
+# Lesson 2: The Sync
+
+In a team, everyone pushes changes. Your local repository quickly falls **out of sync** with the remote. Knowing how to sync properly is the difference between smooth collaboration and merge conflict nightmares.
+
+### Fetch vs. Pull
+
+This is one of the most confused concepts in Git:
+
+| Command | Downloads? | Merges? | Safe? |
+|---------|-----------|---------|-------|
+| `git fetch` | ✅ Yes | ❌ No | ✅ Very safe |
+| `git pull` | ✅ Yes | ✅ Yes | ⚠️ Can cause conflicts |
+
+### `git fetch` — The Safe Download
+
+`fetch` downloads new commits from the remote but **doesn't touch your working files**. It's like checking your mailbox without opening the letters.
+
+```bash
+git fetch origin
+```
+
+After fetching, you can:
+```bash
+git log main..origin/main --oneline   # See what's new on remote
+git diff main origin/main             # See the actual changes
+```
+
+Then decide to merge when you're ready:
+```bash
+git merge origin/main
+```
+
+### `git pull` — Fetch + Merge
+
+`pull` is a shortcut that fetches AND merges in one step:
+
+```bash
+git pull origin main
+```
+
+This is equivalent to:
+```bash
+git fetch origin
+git merge origin/main
+```
+
+### Pull with Rebase
+
+For a cleaner history, use `--rebase` instead of merge:
+
+```bash
+git pull --rebase origin main
+```
+
+This replays your local commits on top of the remote changes, avoiding unnecessary merge commits.
+
+### Tracking Branches
+
+When you clone a repo or push with `-u`, Git creates **tracking relationships**:
+
+```bash
+git branch -vv
+```
+
+```
+* main       a1b2c3d [origin/main] Latest commit message
+  feature    e4f5g6h [origin/feature: ahead 2] WIP: login
+```
+
+*   `ahead 2` — You have 2 local commits not yet pushed.
+*   `behind 3` — The remote has 3 commits you haven't pulled.
+
+### The Sync Workflow
+
+```bash
+# Morning routine:
+git fetch origin                    # 1. Check what's new
+git log main..origin/main           # 2. Review new changes
+git pull --rebase origin main       # 3. Sync up cleanly
+
+# After your work:
+git push origin main                # 4. Share your work
+```
+
+<Terminal />
+
+### Mission Objective
+
+Master the art of staying in sync:
+
+1.  **Check mail:** Run `git fetch origin` to download remote changes safely.
+2.  **Review:** Run `git log main..origin/main --oneline` to see what's new.
+3.  **Sync cleanly:** Run `git pull --rebase origin main` for a clean update.
+
+---
+
+<Quiz 
+  question="What is the difference between 'git fetch' and 'git pull'?"
+  options={["They are the same command", "fetch only downloads, pull downloads AND merges", "fetch merges, pull only downloads", "fetch is for branches, pull is for tags"]}
+  correctAnswer={1}
+/>

@@ -1,0 +1,34 @@
+---
+title: "Advanced Workflows: Matrix & Reuse"
+steps:
+  - id: "matrix-strategy"
+    title: "The Matrix Strategy"
+    expectedCommand: "grep 'strategy:' workflow.yml && grep 'matrix:' workflow.yml"
+    validationCommand: "actionlint workflow.yml && grep 'strategy:' workflow.yml && grep 'matrix:' workflow.yml"
+  - id: "reusable-workflows"
+    title: "Don't Repeat Yourself (DRY)"
+    expectedCommand: "grep 'workflow_call:' workflow.yml"
+    validationCommand: "actionlint workflow.yml && grep 'workflow_call:' workflow.yml"
+---
+
+# Module 6: Advanced Workflows
+
+In large projects, you don't want to copy-paste your YAML everywhere. Today, you'll learn how to scale your CI/CD pipelines.
+
+### Step 1: The Matrix Strategy
+What if you need to test your app on Node.js 16, 18, and 20? Instead of writing three jobs, you use a `matrix`.
+
+**Mission:** Create a `workflow.yml` and add a `strategy` section with a `matrix` for different Node versions.
+
+### Step 2: Reusable Workflows
+You can define a workflow in one file and "call" it from another. This is the ultimate way to stay DRY (Don't Repeat Yourself).
+
+**Mission:** Add a `workflow_call` trigger to your `workflow.yml` so it can be reused by other teams.
+
+<Terminal />
+
+<Quiz 
+  question="What is a 'Matrix Strategy' used for?"
+  options={["Generating random data", "Running jobs across multiple versions/OS", "Encrypting secrets", "Designing UI layouts"]}
+  correctAnswer={1}
+/>

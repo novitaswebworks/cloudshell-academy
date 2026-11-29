@@ -1,0 +1,67 @@
+---
+title: "Filtering and Sorting"
+description: "Pick out the rows you need with WHERE and put them in order with ORDER BY."
+setup: |
+  cd /workspace
+  [ -f shop.db ] || sqlite3 shop.db < /opt/labs/shop.sql
+steps:
+  - id: "pune-customers"
+    title: "q2.sql: names of customers in Pune, A to Z"
+    expectedCommand: "sqlite3 shop.db < q2.sql"
+    validationCommand: "cd /workspace && [ -f q2.sql ] && diff <(sqlite3 shop.db < q2.sql 2>&1) <(sqlite3 shop.db \"SELECT name FROM customers WHERE city = 'Pune' ORDER BY name;\") > /dev/null"
+  - id: "big-orders"
+    title: "q3.sql: orders over 2000, biggest first"
+    expectedCommand: "sqlite3 shop.db < q3.sql"
+    validationCommand: "cd /workspace && [ -f q3.sql ] && diff <(sqlite3 shop.db < q3.sql 2>&1) <(sqlite3 shop.db 'SELECT product, amount FROM orders WHERE amount > 2000 ORDER BY amount DESC;') > /dev/null"
+---
+
+# Filtering and Sorting
+
+A real shop has thousands of customers. You almost never want all of them: you want the ones that match a question.
+
+## WHERE: keep only matching rows
+
+```sql
+SELECT name FROM customers WHERE city = 'Mumbai';
+```
+
+`WHERE` keeps only the rows where the condition is true. Text goes in **single quotes**. Numbers do not:
+
+```sql
+SELECT product, amount FROM orders WHERE amount >= 3000;
+```
+
+You can use `=`, `!=`, `<`, `>`, `<=` and `>=`, and combine conditions with `AND` and `OR`:
+
+```sql
+SELECT product FROM orders WHERE amount > 1000 AND amount < 5000;
+```
+
+## ORDER BY: sort the result
+
+```sql
+SELECT name, joined FROM customers ORDER BY joined;
+```
+
+Rows come back smallest to largest (or A to Z). Add `DESC` for the reverse order:
+
+```sql
+SELECT product, amount FROM orders ORDER BY amount DESC;
+```
+
+The parts of a query always go in this order: `SELECT` … `FROM` … `WHERE` … `ORDER BY` … `;`
+
+## Your tasks
+
+1. In `q2.sql`, list the **names** of customers who live in **Pune**, sorted **A to Z**.
+2. In `q3.sql`, list the **product and amount** of every order **over 2000**, with the **biggest amount first**.
+
+Run each one with `sqlite3 shop.db < q2.sql` and check the result makes sense before you press Check.
+
+<Terminal />
+
+<Quiz
+  question="Which query lists the newest customers first?"
+  options={["SELECT name FROM customers ORDER BY joined;", "SELECT name FROM customers ORDER BY joined DESC;", "SELECT name FROM customers WHERE joined DESC;", "SELECT DESC name FROM customers;"]}
+  correctAnswer={1}
+/>

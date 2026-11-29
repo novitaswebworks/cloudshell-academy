@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String?
+  password     String
+  role         String         @default("STUDENT")
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  progress     UserProgress[]
+  achievements Achievement[]
+  discussions  Discussion[]
+  comments     Comment[]
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  logoUrl     String?
+  modules     Module[]
+  published   Boolean  @default(false)
+}
+
+model Module {
+  id       String   @id @default(cuid())
+  slug     String   @unique
+  title    String
+  order    Int
+  courseId String
+  course   Course   @relation(fields: [courseId], references: [id])
+  lessons  Lesson[]
+}
+
+model Lesson {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  title       String
+  contentPath String
+  order       Int
+  moduleId    String
+  module      Module         @relation(fields: [moduleId], references: [id])
+  progress    UserProgress[]
+}
+
+model UserProgress {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  lessonId       String
+  lesson         Lesson   @relation(fields: [lessonId], references: [id])
+  completed      Boolean  @default(false)
+  completedSteps String[] @default([])
+  score          Int      @default(0)
+  updatedAt      DateTime @updatedAt
+
+  @@unique([userId, lessonId])
+}
+
+model Achievement {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  type        String
+  description String
+  unlockedAt  DateTime @default(now())
+}
+
+model Discussion {
+  id        String    @id @default(cuid())
+  title     String
+  content   String
+  authorId  String
+  author    User      @relation(fields: [authorId], references: [id])
+  comments  Comment[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Comment {
+  id           String     @id @default(cuid())
+  content      String
+  authorId     String
+  author       User       @relation(fields: [authorId], references: [id])
+  discussionId String
+  discussion   Discussion @relation(fields: [discussionId], references: [id])
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+// A student's lab on Docker Cloud Sandboxes (LAB_BACKEND=cloud): one per student per course.
+// The terminal token is stored as a SHA-256 hash; the browser holds the token itself.
+model CloudLab {
+  sessionId         String   @id // "<userId>-<courseSlug>", as the Docker backend uses
+  sandboxName       String   @unique
+  terminalTokenHash String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}

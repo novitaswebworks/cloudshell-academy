@@ -1,0 +1,63 @@
+---
+title: "Joining Tables"
+description: "Combine customers and orders with JOIN and LEFT JOIN."
+setup: |
+  cd /workspace
+  [ -f shop.db ] || sqlite3 shop.db < /opt/labs/shop.sql
+steps:
+  - id: "inner-join"
+    title: "q6.sql: each order with the customer's name"
+    expectedCommand: "sqlite3 shop.db < q6.sql"
+    validationCommand: "cd /workspace && [ -f q6.sql ] && diff <(sqlite3 shop.db < q6.sql 2>&1) <(sqlite3 shop.db 'SELECT customers.name, orders.product, orders.amount FROM orders JOIN customers ON customers.id = orders.customer_id ORDER BY orders.id;') > /dev/null"
+  - id: "left-join"
+    title: "q7.sql: every customer and their number of orders, even zero"
+    expectedCommand: "sqlite3 shop.db < q7.sql"
+    validationCommand: "cd /workspace && [ -f q7.sql ] && diff <(sqlite3 shop.db < q7.sql 2>&1) <(sqlite3 shop.db 'SELECT customers.name, COUNT(orders.id) FROM customers LEFT JOIN orders ON orders.customer_id = customers.id GROUP BY customers.id ORDER BY customers.name;') > /dev/null"
+---
+
+# Joining Tables
+
+The `orders` table does not store customer names. It stores a `customer_id`, which points at a row in `customers`. Keeping each fact in one place avoids mistakes: if a customer changes their name, you change it once.
+
+To see orders together with names, you **join** the tables.
+
+## JOIN
+
+```sql
+SELECT customers.name, orders.product
+FROM orders
+JOIN customers ON customers.id = orders.customer_id;
+```
+
+- `JOIN customers` brings in the second table.
+- `ON customers.id = orders.customer_id` says how rows match up.
+- `table.column` names a column exactly, which matters when both tables have one called `id`.
+
+A plain `JOIN` only keeps rows that have a match on both sides.
+
+## LEFT JOIN: keep everyone
+
+What about customers who never ordered? A plain `JOIN` drops them. `LEFT JOIN` keeps every row of the first table, and fills the missing side with empty values (`NULL`):
+
+```sql
+SELECT customers.name, orders.product
+FROM customers
+LEFT JOIN orders ON orders.customer_id = customers.id;
+```
+
+`COUNT(orders.id)` counts only real orders, so a customer with none gets `0`, while `COUNT(*)` would wrongly count their empty row as 1.
+
+## Your tasks
+
+1. In `q6.sql`: every order with the **customer's name, the product and the amount**, in that column order, sorted by the order's `id`.
+2. In `q7.sql`: **every customer's name** and **how many orders** they placed, including customers with **zero** orders, sorted by name **A to Z**.
+
+One customer has never ordered. If they are missing from your second result, look again at which kind of join you used.
+
+<Terminal />
+
+<Quiz
+  question="Why use LEFT JOIN instead of JOIN here?"
+  options={["It is faster", "It keeps customers who have no orders", "It sorts the result", "It removes duplicates"]}
+  correctAnswer={1}
+/>

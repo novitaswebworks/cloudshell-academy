@@ -1,0 +1,105 @@
+{
+  "slug": "terraform-mastery",
+  "title": "World Builder: Infrastructure as Code",
+  "description": "Stop clicking, start coding. Learn to command the clouds with Terraform, build entire cities of servers in seconds, and control reality through text files.",
+  "published": true,
+  "modules": [
+    {
+      "slug": "tf-module-1",
+      "title": "The Blueprint (Foundations)",
+      "order": 1,
+      "lessons": [
+        {
+          "slug": "tf-1-1",
+          "title": "The Local Override",
+          "order": 1,
+          "file": "terraform-mastery/module-1/lesson-1.mdx"
+        },
+        {
+          "slug": "tf-1-2",
+          "title": "Drafting the Architecture",
+          "order": 2,
+          "file": "terraform-mastery/module-1/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "tf-module-2",
+      "title": "Materialization (Applying)",
+      "order": 2,
+      "lessons": [
+        {
+          "slug": "tf-2-1",
+          "title": "Executing the Build",
+          "order": 1,
+          "file": "terraform-mastery/module-2/lesson-1.mdx"
+        },
+        {
+          "slug": "tf-2-2",
+          "title": "Controlled Demolition",
+          "order": 2,
+          "file": "terraform-mastery/module-2/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "tf-module-3",
+      "title": "Dynamic Structures (Variables)",
+      "order": 3,
+      "lessons": [
+        {
+          "slug": "tf-3-1",
+          "title": "Input Variables",
+          "order": 1,
+          "file": "terraform-mastery/module-3/lesson-1.mdx"
+        },
+        {
+          "slug": "tf-3-2",
+          "title": "Output Intel",
+          "order": 2,
+          "file": "terraform-mastery/module-3/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "tf-module-4",
+      "title": "The Archive (State Management)",
+      "order": 4,
+      "lessons": [
+        {
+          "slug": "tf-4-1",
+          "title": "The State File",
+          "order": 1,
+          "file": "terraform-mastery/module-4/lesson-1.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "tf-module-5",
+      "title": "Reconnaissance (Data Sources)",
+      "order": 5,
+      "lessons": [
+        {
+          "slug": "tf-5-1",
+          "title": "Querying the Cloud",
+          "order": 1,
+          "file": "terraform-mastery/module-5/lesson-1.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "tf-module-6",
+      "title": "Prefabrication (Modules)",
+      "order": 6,
+      "lessons": [
+        {
+          "slug": "tf-6-1",
+          "title": "Building a Module",
+          "order": 1,
+          "file": "terraform-mastery/module-6/lesson-1.mdx"
+        }
+      ]
+    }
+  ],
+  "logoUrl": "https://cdn.simpleicons.org/terraform/white"
+}

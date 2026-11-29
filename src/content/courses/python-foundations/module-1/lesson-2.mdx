@@ -1,0 +1,72 @@
+---
+title: "Variables and f-strings"
+description: "Store values in variables and build sentences from them."
+steps:
+  - id: "write-greet"
+    title: "Write greet.py with a name and an age"
+    expectedCommand: "nano greet.py"
+    validationCommand: "test -f /workspace/greet.py && grep -qE '^\\s*name\\s*=' /workspace/greet.py && grep -qE '^\\s*age\\s*=' /workspace/greet.py"
+  - id: "run-greet"
+    title: "Print: Hello, Ada! You are 36 years old."
+    expectedCommand: "python3 greet.py"
+    validationCommand: "[ \"$(python3 /workspace/greet.py 2>&1 | sed -n 1p)\" = 'Hello, Ada! You are 36 years old.' ]"
+  - id: "next-year"
+    title: "Print a second line with her age next year"
+    expectedCommand: "python3 greet.py"
+    validationCommand: "[ \"$(python3 /workspace/greet.py 2>&1 | sed -n 2p)\" = 'Next year you will be 37.' ]"
+---
+
+# Variables and f-strings
+
+A **variable** is a name for a value, like a labelled box. You put something in with `=`:
+
+```python
+name = "Ada"
+age = 36
+```
+
+Now `name` holds the text `"Ada"` and `age` holds the number `36`. Text in quotes is called a **string**. Whole numbers are called **integers**.
+
+## Using variables
+
+You can print a variable directly:
+
+```python
+print(name)   # shows: Ada
+```
+
+You can also do maths with numbers:
+
+```python
+print(age + 1)   # shows: 37
+```
+
+Anything after a `#` is a **comment**. Python ignores it; it is a note for humans.
+
+## f-strings: building sentences
+
+To mix text and variables, put an `f` before the opening quote and wrap each variable in curly brackets:
+
+```python
+print(f"Hello, {name}!")
+```
+
+This prints `Hello, Ada!`. You can put any expression inside the brackets, such as `{age + 1}`.
+
+## Your task
+
+Create `greet.py` with `nano greet.py`:
+
+1. Set `name = "Ada"` and `age = 36`.
+2. Print exactly: `Hello, Ada! You are 36 years old.`
+3. On a second line, print exactly: `Next year you will be 37.` Work out the 37 with `age + 1`, do not type it.
+
+Run it with `python3 greet.py` and compare your output with the text above, character for character. Spaces and full stops count.
+
+<Terminal />
+
+<Quiz
+  question="What does f'{age + 1}' print when age is 36?"
+  options={["age + 1", "36 + 1", "37", "An error"]}
+  correctAnswer={2}
+/>

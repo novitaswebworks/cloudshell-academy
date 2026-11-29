@@ -1,0 +1,42 @@
+---
+title: "Robust Scripting & Error Handling"
+steps:
+  - id: "set-e"
+    title: "The 'Fail Fast' Rule"
+    expectedCommand: "grep 'set -e' script.sh"
+    validationCommand: "grep 'set -e' script.sh"
+  - id: "trap-cleanup"
+    title: "Cleaning up with Traps"
+    expectedCommand: "grep 'trap' script.sh"
+    validationCommand: "grep 'trap' script.sh"
+---
+
+# Module 6: Robust Scripting
+
+In production, a script that fails silently is a disaster. Today, you'll learn how to make your scripts "fail fast" and clean up after themselves.
+
+### Step 1: The 'Fail Fast' (set -e)
+By default, Bash keeps running even if a command fails. This can lead to corrupted data. The `set -e` command tells Bash to exit immediately if any command returns a non-zero exit code.
+
+**Mission:** Create a file called `script.sh` and add `set -e` at the top.
+
+### Step 2: The Cleanup Crew (trap)
+What if your script creates a temporary file and then crashes? The `trap` command allows you to execute a "cleanup" function whenever the script exits, even if it fails.
+
+**Example:**
+```bash
+cleanup() {
+  rm -f /tmp/temp_data
+}
+trap cleanup EXIT
+```
+
+**Mission:** Add a `trap` command to your `script.sh` that calls a cleanup function.
+
+<Terminal />
+
+<Quiz 
+  question="What does 'set -e' do?"
+  options={["Exits script on error", "Ignores all errors", "Enables emoji support", "Sets environment variables"]}
+  correctAnswer={0}
+/>

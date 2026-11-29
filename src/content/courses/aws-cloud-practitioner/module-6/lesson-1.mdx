@@ -1,0 +1,36 @@
+---
+title: "Messaging with SQS and SNS"
+steps:
+  - id: "create-queue"
+    title: "Create an SQS Queue"
+    expectedCommand: "aws sqs create-queue --queue-name orders-queue"
+    validationCommand: "aws sqs list-queues | grep orders-queue"
+  - id: "send-message"
+    title: "Send a Message to the Queue"
+    expectedCommand: "aws sqs send-message --queue-url http://localstack:4566/000000000000/orders-queue --message-body 'New Order #123'"
+    validationCommand: "aws sqs receive-message --queue-url http://localstack:4566/000000000000/orders-queue"
+---
+
+# Module 6: Messaging & Decoupling (SQS)
+
+In a large system, different parts shouldn't talk to each other directly. If one part breaks, the whole system shouldn't fail. This is called **Decoupling**.
+
+### What is SQS?
+The **Simple Queue Service (SQS)** is like a mailbox. One service drops a message off, and another service picks it up when it's ready.
+
+### Mission: The Order System
+You are building an e-commerce site. When a user buys something, you need to send an order message to the warehouse.
+
+### Step 1: Create the Mailbox
+Run: `aws sqs create-queue --queue-name orders-queue`
+
+### Step 2: Send an Order
+Run: `aws sqs send-message --queue-url http://localstack:4566/000000000000/orders-queue --message-body "New Order #123"`
+
+<Terminal />
+
+<Quiz 
+  question="What is the main benefit of using a Queue (SQS)?"
+  options={["Faster data storage", "Decoupling services", "Better UI design", "Lowering internet speed"]}
+  correctAnswer={1}
+/>

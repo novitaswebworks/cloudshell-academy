@@ -1,0 +1,80 @@
+---
+title: "Making Decisions with if"
+description: "Read input and choose what to do with if, elif and else."
+steps:
+  - id: "read-input"
+    title: "Write grade.py that reads a score with input()"
+    expectedCommand: "nano grade.py"
+    validationCommand: "test -f /workspace/grade.py && grep -q 'input(' /workspace/grade.py"
+  - id: "grade-boundaries"
+    title: "Print A, B, C or F for any score"
+    expectedCommand: "echo 85 | python3 grade.py"
+    validationCommand: |
+      cd /workspace && for pair in 95:A 90:A 89:B 80:B 79:C 70:C 69:F 0:F; do
+        score=${pair%%:*}; want=${pair##*:}
+        got=$(echo "$score" | python3 grade.py 2>&1 | tail -1)
+        [ "$got" = "$want" ] || { echo "score $score: expected $want, got $got"; exit 1; }
+      done
+---
+
+# Making Decisions with if
+
+Programs become useful when they react to what happens. In Python you make decisions with `if`.
+
+## Reading input
+
+`input()` waits for the user to type something and press Enter. It always gives you **text**, so wrap it in `int()` to turn it into a whole number:
+
+```python
+score = int(input())
+```
+
+## if, elif and else
+
+```python
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+else:
+    print("Keep practising")
+```
+
+Python checks the conditions from top to bottom and runs the **first** block whose condition is true. `elif` means "else, if". `else` runs when nothing above matched.
+
+Two rules that trip up beginners:
+
+- Each condition ends with a colon `:`.
+- The lines that belong to a condition are **indented** with 4 spaces. Indentation is how Python knows where a block starts and ends.
+
+## Comparison operators
+
+- `==` equal to (two equals signs; a single `=` stores a value)
+- `!=` not equal to
+- `>` and `<` greater than, less than
+- `>=` and `<=` greater or equal, less or equal
+
+## Your task
+
+Create `grade.py`. It reads one score and prints a single letter:
+
+- 90 or more prints `A`
+- 80 to 89 prints `B`
+- 70 to 79 prints `C`
+- below 70 prints `F`
+
+Test it without typing each time by piping a number in:
+
+```bash
+echo 85 | python3 grade.py
+```
+
+The check tries eight scores, including the edges like 90 and 89, so make sure each boundary is right. Print only the letter: `input()` without a message inside the brackets keeps the output clean.
+
+<Terminal />
+
+<Quiz
+  question="Which line runs when score is 85?"
+  options={["if score >= 90", "elif score >= 80", "else", "All of them"]}
+  correctAnswer={1}
+/>

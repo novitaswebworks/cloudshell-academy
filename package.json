@@ -1,0 +1,71 @@
+{
+  "name": "cloudshell-academy",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others --names web,gateway \"next dev --webpack -p 3000\" \"npm run gateway\"",
+    "gateway": "tsx scripts/terminal-gateway.ts",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "sync": "tsx scripts/sync-courses.ts",
+    "seed": "tsx prisma/seed.ts",
+    "stop": "lsof -ti tcp:3000,3005 | xargs kill 2>/dev/null; echo stopped",
+    "pull-images": "for i in docker:dind localstack/localstack:3.3.0; do docker pull $i || exit 1; done",
+    "test": "tsx --test src/lib/progress.test.ts src/lib/lessons.test.ts src/components/home/shellScript.test.ts src/components/tutorFormat.test.ts src/content/courses.test.mts",
+    "build-labs": "docker build -t cloudshell-lab:1 labs",
+    "test:labs": "node scripts/prove-lesson-checks.mjs",
+    "push-labs": "node scripts/push-labs.mjs"
+  },
+  "dependencies": {
+    "@docker/sandboxes": "^0.53.0",
+    "@prisma/client": "^5.22.0",
+    "@tailwindcss/typography": "^0.5.19",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "bcrypt": "^6.0.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.2.1",
+    "dockerode": "^5.0.0",
+    "dotenv": "^17.4.2",
+    "gray-matter": "^4.0.3",
+    "lucide-react": "^1.16.0",
+    "next": "16.2.6",
+    "next-auth": "^4.24.14",
+    "next-mdx-remote": "^6.0.0",
+    "radix-ui": "^1.4.3",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "shadcn": "^4.7.0",
+    "tailwind-merge": "^3.6.0",
+    "tw-animate-css": "^1.4.0",
+    "ws": "^8.20.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/bcrypt": "^6.0.0",
+    "@types/dockerode": "^4.0.1",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/ws": "^8.18.1",
+    "concurrently": "^9.2.1",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "prisma": "^5.22.0",
+    "tailwindcss": "^4",
+    "tsx": "^4.22.2",
+    "typescript": "^5"
+  },
+  "allowScripts": {
+    "@prisma/client@5.22.0": true,
+    "@prisma/engines@5.22.0": true,
+    "prisma@5.22.0": true,
+    "bcrypt@6.0.0": true,
+    "esbuild@0.28.0": true
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}

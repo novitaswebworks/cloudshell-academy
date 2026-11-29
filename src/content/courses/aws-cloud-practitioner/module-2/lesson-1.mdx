@@ -1,0 +1,34 @@
+---
+title: "Creating IAM Users"
+description: "Master Identity and Access Management by creating IAM users via the CLI."
+steps:
+  - id: "create-user"
+    title: "Create an IAM User"
+    description: "Create an IAM user named `devops-admin` using `aws iam create-user --user-name devops-admin`."
+    expectedCommand: "aws iam create-user --user-name devops-admin"
+    validationCommand: "aws iam list-users | grep -q 'devops-admin'"
+---
+
+# Identity and Access Management (IAM)
+
+AWS IAM allows you to securely manage access to AWS services and resources.
+
+## Creating Users
+A **User** represents a person or service that interacts with AWS. By default, new users have **no permissions** until you attach a policy to them.
+
+To create a new user:
+
+```bash
+aws iam create-user --user-name bob
+```
+
+## Listing Users
+To verify the users that exist in your AWS account:
+
+```bash
+aws iam list-users
+```
+
+Create the `devops-admin` user now!
+
+<Terminal />

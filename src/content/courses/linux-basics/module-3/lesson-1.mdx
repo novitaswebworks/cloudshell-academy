@@ -1,0 +1,39 @@
+---
+title: "The Ghost in the Machine"
+setup: |
+  pgrep -x sleep >/dev/null || (nohup sleep 3600 >/dev/null 2>&1 &)
+steps:
+  - id: "check-processes"
+    title: "List all running processes"
+    expectedCommand: "ps aux"
+    ranCommand: "ps aux"
+  - id: "find-process"
+    title: "Find the PID of 'sleep'"
+    expectedCommand: "pgrep sleep"
+    ranCommand: "pgrep sleep"
+---
+
+# Lesson 4: The Ghost in the Machine (Processes)
+
+A Linux server is alive with hundreds of "Processes" running in the background. As a DevOps engineer, you must know how to manage them.
+
+### What is a PID?
+Every running program has a **Process ID (PID)**. It's like a social security number for the program.
+
+### Key Commands
+*   `ps aux`: Shows every process running on the system.
+*   `top`: A live, moving view of processes (like Task Manager).
+*   `kill`: Tells a process to stop immediately.
+
+<Terminal />
+
+### Mission Objective
+There is a background process slowing down our server. Use `ps aux` to find it, and then try to identify its PID.
+
+---
+
+<Quiz 
+  question="What command shows a live-updating list of processes?"
+  options={["ps", "ls", "top", "kill"]}
+  correctAnswer={2}
+/>

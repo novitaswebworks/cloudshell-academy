@@ -1,0 +1,44 @@
+---
+title: "Steps and Actions"
+description: "Learn how to define steps inside a job to run commands."
+steps:
+  - id: "add-job"
+    title: "Write a job with steps"
+    expectedCommand: "nano .github/workflows/main.yml"
+    validationCommand: "actionlint .github/workflows/main.yml && grep -q 'ubuntu-latest' .github/workflows/main.yml && grep -q 'actions/checkout' .github/workflows/main.yml"
+---
+
+# Steps and Actions
+
+A workflow is made up of one or more **Jobs**. Jobs run in parallel by default. Each job runs inside its own virtual machine runner.
+
+Inside a job, you define a sequence of **Steps**.
+
+## Steps
+A step can either run a shell command or use an **Action** (a reusable chunk of code written by the community).
+
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Use a pre-built action to checkout the code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Run a shell command
+      - name: Say Hello
+        run: echo "Hello World!"
+        
+      # 3. Run multiple shell commands
+      - name: Setup
+        run: |
+          mkdir temp
+          cd temp
+          touch file.txt
+```
+
+### Your mission
+Open `.github/workflows/main.yml` with `nano` and turn it into a full workflow: keep `on: push`, add a `build` job that `runs-on: ubuntu-latest`, checks out the code with `actions/checkout@v4` and runs one `echo` step. The check runs `actionlint`, the standard linter for GitHub workflow files, so the file must be a complete, valid workflow (with `on:` and `jobs:`), not a single line.
+
+<Terminal />

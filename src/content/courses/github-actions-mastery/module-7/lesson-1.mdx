@@ -1,0 +1,34 @@
+---
+title: "Secure CD: Environments & Gates"
+steps:
+  - id: "define-environment"
+    title: "Defining a Deployment Environment"
+    expectedCommand: "grep 'environment:' workflow.yml"
+    validationCommand: "actionlint workflow.yml && grep 'environment:' workflow.yml"
+  - id: "concurrency-control"
+    title: "Preventing Race Conditions"
+    expectedCommand: "grep 'concurrency:' workflow.yml"
+    validationCommand: "actionlint workflow.yml && grep 'concurrency:' workflow.yml"
+---
+
+# Module 7: Secure CD (Continuous Deployment)
+
+Deploying to production is a high-stakes move. You need safety rails.
+
+### Step 1: Environments
+GitHub Environments allow you to define protection rules, like manual approval gates and secret scoping.
+
+**Mission:** Update your `workflow.yml` to specify that a job runs in the `production` environment.
+
+### Step 2: Concurrency
+What if two developers deploy at the exact same time? `concurrency` groups ensure that only one deployment runs at a time, preventing your server from getting confused.
+
+**Mission:** Add a `concurrency` group to your deployment job.
+
+<Terminal />
+
+<Quiz 
+  question="Why do we use GitHub Environments?"
+  options={["To make YAML look better", "To add approval gates and secret protection", "To speed up the internet", "To store image files"]}
+  correctAnswer={1}
+/>

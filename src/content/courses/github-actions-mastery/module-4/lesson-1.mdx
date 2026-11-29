@@ -1,0 +1,45 @@
+---
+title: "Running Unit Tests"
+description: "Configure GitHub Actions to automatically run tests."
+steps:
+  - id: "setup-node"
+    title: "Write a test workflow"
+    expectedCommand: "nano .github/workflows/test.yml"
+    validationCommand: "actionlint .github/workflows/test.yml && grep -q 'actions/setup-node' .github/workflows/test.yml && grep -q 'npm test' .github/workflows/test.yml"
+---
+
+# Running Tests in CI
+
+The main goal of Continuous Integration is to catch bugs before they reach production. We do this by automatically running tests on every PR.
+
+## A Typical Node.js CI Pipeline
+
+```yaml
+name: Run Tests
+on: [pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm' # Speeds up builds by caching node_modules
+          
+      - name: Install Dependencies
+        run: npm ci # Clean install, requires package-lock.json
+        
+      - name: Run Tests
+        run: npm test
+```
+
+If `npm test` fails (exits with a non-zero code), the entire job fails, and GitHub will block the Pull Request from being merged.
+
+### Your mission
+Create `.github/workflows/test.yml` with the pipeline above: check out the code, set up Node.js with `actions/setup-node@v4`, run `npm ci` and `npm test` on every pull request. The check runs `actionlint`, the standard linter for GitHub workflow files, so the file must be a complete, valid workflow (with `on:` and `jobs:`), not a single line.
+
+<Terminal />

@@ -1,0 +1,51 @@
+---
+title: "The First Incantation"
+description: "Learn how to create a bash script, use the shebang, and make it executable."
+steps:
+  - id: "create-script"
+    title: "Scribe the Incantation"
+    description: "Create a file named `summon.sh` and add the shebang `#!/bin/bash` along with `echo 'Rise, Automator!'`."
+    expectedCommand: "cat summon.sh"
+    validationCommand: "grep -q '#!/bin/bash' summon.sh && grep -q 'Rise, Automator!' summon.sh"
+  - id: "make-executable"
+    title: "Awaken the Code"
+    description: "Use `chmod +x summon.sh` to make your script runnable."
+    expectedCommand: "chmod +x summon.sh"
+    validationCommand: "[ -x summon.sh ]"
+  - id: "run-script"
+    title: "Execute the Summoning"
+    description: "Run your script using `./summon.sh`."
+    expectedCommand: "./summon.sh"
+    validationCommand: "./summon.sh | grep -q 'Rise, Automator!'"
+---
+
+# Circle 1: Summoning Basics
+
+Stop typing the same commands over and over. A **Bash Script** is a magical scroll where you write down a sequence of commands, and the machine executes them for you.
+
+### Tactical Intel: The Shebang (`#!`)
+Every script needs a starting "Incantation" to tell the OS which language it's written in. For Bash, it is:
+`#!/bin/bash`
+
+### Directive: Scribe and Awaken
+Scripts are just text files, but to make them "alive" (runnable), you must grant them **Execute Permissions**.
+
+<Terminal />
+
+### Tactical Objectives
+1.  **Scribe the Scroll:** Create a file named `summon.sh`.
+    *   Add `#!/bin/bash` on the first line.
+    *   Add `echo "Rise, Automator!"` on the second line.
+2.  **Awaken the Code:** Run `chmod +x summon.sh` to make it executable.
+3.  **Perform the Summoning:** Run `./summon.sh` to see your code come to life.
+
+---
+
+<Quiz 
+  question="What does the shebang (#!) at the top of a script do?"
+  options={["It hides the code", "It tells the system which interpreter to use", "It encrypts the file", "It speeds up the script"]}
+  correctAnswer={1}
+/>
+
+### Sorcerer's Insight
+In the world of DevOps, we prefix local scripts with `./`. This tells the shell to look for the file in the **current directory** rather than searching through the entire system.

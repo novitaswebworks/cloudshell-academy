@@ -1,0 +1,78 @@
+---
+title: "Writing Your Own Functions"
+description: "Package code into reusable functions with parameters and return values."
+steps:
+  - id: "c-to-f"
+    title: "Write c_to_f() in temperature.py"
+    expectedCommand: "nano temperature.py"
+    validationCommand: |
+      cd /workspace && rm -rf __pycache__ && python3 -B -c "
+      from temperature import c_to_f
+      assert c_to_f(0) == 32, 'c_to_f(0) should be 32'
+      assert c_to_f(100) == 212, 'c_to_f(100) should be 212'
+      assert abs(c_to_f(37.5) - 99.5) < 1e-9, 'c_to_f(37.5) should be 99.5'
+      " > /dev/null
+  - id: "f-to-c"
+    title: "Add f_to_c(), the reverse"
+    expectedCommand: "nano temperature.py"
+    validationCommand: |
+      cd /workspace && rm -rf __pycache__ && python3 -B -c "
+      from temperature import f_to_c
+      assert f_to_c(32) == 0, 'f_to_c(32) should be 0'
+      assert f_to_c(212) == 100, 'f_to_c(212) should be 100'
+      assert abs(f_to_c(-40) + 40) < 1e-9, 'f_to_c(-40) should be -40'
+      " > /dev/null
+---
+
+# Writing Your Own Functions
+
+You have already used functions that come with Python, like `print()`, `input()` and `int()`. Now you will write your own.
+
+A **function** is a named piece of code that you can run whenever you need it. It saves you from repeating yourself and gives a task a clear name.
+
+## Defining a function
+
+```python
+def double(number):
+    return number * 2
+```
+
+- `def` starts a function definition, followed by its name.
+- `number` is a **parameter**: the value the function is given.
+- `return` sends a result back to whoever called the function.
+- The body is indented, just like an `if` block.
+
+## Calling it
+
+```python
+result = double(21)
+print(result)        # 42
+print(double(5))     # 10
+```
+
+`print` shows a value on the screen. `return` hands a value back to your code, so it can be stored, printed or used in another calculation. The check for this lesson calls your functions directly, so they must **return** the answer, not print it.
+
+## Your task
+
+Create `temperature.py` with two functions:
+
+1. `c_to_f(celsius)` returns the temperature in Fahrenheit. The formula is `celsius * 9 / 5 + 32`.
+2. `f_to_c(fahrenheit)` returns the temperature in Celsius: `(fahrenheit - 32) * 5 / 9`.
+
+Try them out in the Python prompt. Type `python3`, then:
+
+```python
+>>> from temperature import c_to_f
+>>> c_to_f(100)
+212.0
+```
+
+Type `exit()` to leave the Python prompt. Keep `input()` out of this file: the check imports it, and `input()` would wait forever for someone to type.
+
+<Terminal />
+
+<Quiz
+  question="What is the difference between print and return inside a function?"
+  options={["There is none", "print shows a value; return hands it back to the code that called the function", "return shows a value on screen", "print can only be used once"]}
+  correctAnswer={1}
+/>

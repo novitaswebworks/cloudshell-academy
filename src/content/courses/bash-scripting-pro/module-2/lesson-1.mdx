@@ -1,0 +1,40 @@
+---
+title: "Conditionals (If/Else)"
+description: "Add logic to your scripts using if statements."
+steps:
+  - id: "write-if"
+    title: "Write an if statement"
+    description: "Create `check.sh`. Check if a file `test.txt` exists. If it does, echo 'Found'. If not, echo 'Missing'."
+    expectedCommand: "cat check.sh"
+    validationCommand: "grep -q 'if' check.sh && grep -q 'Found' check.sh"
+  - id: "test-if"
+    title: "Test the logic"
+    description: "Run `./check.sh`, then `touch test.txt`, then run `./check.sh` again."
+    expectedCommand: "./check.sh"
+    validationCommand: "touch test.txt && chmod +x check.sh && ./check.sh | grep -q 'Found'"
+---
+
+# Conditionals in Bash
+
+Scripts need to make decisions. We use `if`, `elif`, `else`, and `fi`.
+
+## Syntax
+Bash is very strict about spaces inside the brackets `[ ]`.
+
+```bash
+#!/bin/bash
+if [ -f "config.json" ]; then
+    echo "Config file exists!"
+else
+    echo "Creating default config..."
+    touch config.json
+fi
+```
+
+## Common File Tests
+- `-f file`: True if file exists and is a regular file.
+- `-d dir`: True if directory exists.
+- `-z string`: True if string length is zero.
+- `$A -eq $B`: True if A equals B (integers).
+
+<Terminal />

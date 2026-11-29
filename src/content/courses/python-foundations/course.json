@@ -1,0 +1,35 @@
+{
+  "slug": "python-foundations",
+  "title": "Python Foundations: Your First Programs",
+  "description": "Write and run real Python programs from day one: printing, variables, decisions, loops, functions and reading files. No experience needed.",
+  "published": true,
+  "modules": [
+    {
+      "slug": "python-module-1",
+      "title": "First Programs",
+      "order": 1,
+      "lessons": [
+        { "slug": "python-1-1", "title": "Hello, Python", "order": 1, "file": "python-foundations/module-1/lesson-1.mdx" },
+        { "slug": "python-1-2", "title": "Variables and f-strings", "order": 2, "file": "python-foundations/module-1/lesson-2.mdx" }
+      ]
+    },
+    {
+      "slug": "python-module-2",
+      "title": "Decisions and Loops",
+      "order": 2,
+      "lessons": [
+        { "slug": "python-2-1", "title": "Making Decisions with if", "order": 1, "file": "python-foundations/module-2/lesson-1.mdx" },
+        { "slug": "python-2-2", "title": "Repeating with Loops", "order": 2, "file": "python-foundations/module-2/lesson-2.mdx" }
+      ]
+    },
+    {
+      "slug": "python-module-3",
+      "title": "Functions and Files",
+      "order": 3,
+      "lessons": [
+        { "slug": "python-3-1", "title": "Writing Your Own Functions", "order": 1, "file": "python-foundations/module-3/lesson-1.mdx" },
+        { "slug": "python-3-2", "title": "Lists, Dictionaries and Files", "order": 2, "file": "python-foundations/module-3/lesson-2.mdx" }
+      ]
+    }
+  ]
+}

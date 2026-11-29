@@ -1,0 +1,84 @@
+---
+title: "The Text Alchemist"
+setup: |
+  cd /workspace
+  [ -f app.log ] || printf '2026-11-29 09:00:01 DEBUG cache warm\n2026-11-29 09:05:33 ERROR database connection refused\n2026-11-29 09:44:17 ERROR payment service timeout\n' > app.log
+steps:
+  - id: "extract-column"
+    title: "Extract usernames from /etc/passwd"
+    expectedCommand: "cut -d: -f1 /etc/passwd"
+    ranCommand: "cut -d: -f1 /etc/passwd"
+  - id: "sed-replace"
+    title: "Replace text in a file using sed"
+    expectedCommand: "sed 's/ERROR/FIXED/g' app.log"
+    ranCommand: "sed 's/ERROR/FIXED/g' app.log"
+  - id: "awk-filter"
+    title: "Use awk to filter data"
+    expectedCommand: "awk -F: '$3 >= 1000 {print $1}' /etc/passwd"
+    ranCommand: "awk -F: '$3 >= 1000 {print $1}' /etc/passwd"
+---
+
+# Lesson 2: The Text Alchemist (Advanced Text Processing)
+
+You've learned to redirect output and use pipes. Now it's time to master the tools that **transform** text. These are the crown jewels of Linux — the tools that turn raw data into gold.
+
+### `cut` — The Column Extractor
+
+Extracts specific columns from structured text:
+
+```bash
+cut -d: -f1 /etc/passwd     # Get usernames (field 1, colon-delimited)
+cut -d, -f2,3 data.csv      # Get columns 2 & 3 from a CSV
+```
+
+*   `-d` — Delimiter (what separates columns).
+*   `-f` — Field number(s) to extract.
+
+### `sed` — The Stream Editor
+
+`sed` performs find-and-replace on text streams without opening a file:
+
+```bash
+sed 's/old/new/g' file.txt         # Replace all "old" with "new"
+sed -i 's/DEBUG/INFO/g' app.log    # Edit the file in-place (-i)
+sed '5d' file.txt                  # Delete line 5
+```
+
+*   `s/` — Substitute command.
+*   `/g` — Global (replace ALL occurrences, not just the first).
+
+### `awk` — The Pattern Processor
+
+`awk` is a mini programming language for text processing. It processes text **line by line** and **column by column**.
+
+```bash
+awk '{print $1}' file.txt                    # Print first column
+awk -F: '$3 >= 1000 {print $1}' /etc/passwd  # Users with UID >= 1000
+awk '{sum += $1} END {print sum}' numbers.txt # Sum a column
+```
+
+### `sort` & `uniq` — Organize and Deduplicate
+
+```bash
+sort access.log                    # Sort lines alphabetically
+sort -n numbers.txt                # Sort numerically
+sort access.log | uniq -c | sort -rn  # Count unique lines, most frequent first
+```
+
+<Terminal />
+
+### Mission Objective
+
+Process data like a pro:
+
+1.  **Extract:** Run `cut -d: -f1 /etc/passwd` to pull out just the usernames.
+2.  **Transform:** Use `sed 's/ERROR/FIXED/g' app.log` to replace error markers.
+3.  **Analyze:** Use `awk -F: '$3 >= 1000 {print $1}' /etc/passwd` to find regular (non-system) users.
+
+---
+
+<Quiz 
+  question="What does 'sed -i' do differently from regular sed?"
+  options={["Runs interactively", "Ignores case", "Edits the file in-place", "Shows line numbers"]}
+  correctAnswer={2}
+/>

@@ -1,0 +1,34 @@
+{
+  "slug": "sql-sqlite",
+  "title": "SQL with SQLite: Asking Questions of Data",
+  "description": "Learn SQL by querying a real shop database: select, filter, sort, count, total, join tables and change data. No experience needed.",
+  "published": true,
+  "modules": [
+    {
+      "slug": "sql-module-1",
+      "title": "Reading Data",
+      "order": 1,
+      "lessons": [
+        { "slug": "sql-1-1", "title": "Your First Query", "order": 1, "file": "sql-sqlite/module-1/lesson-1.mdx" },
+        { "slug": "sql-1-2", "title": "Filtering and Sorting", "order": 2, "file": "sql-sqlite/module-1/lesson-2.mdx" }
+      ]
+    },
+    {
+      "slug": "sql-module-2",
+      "title": "Summaries and Joins",
+      "order": 2,
+      "lessons": [
+        { "slug": "sql-2-1", "title": "Counting and Totals", "order": 1, "file": "sql-sqlite/module-2/lesson-1.mdx" },
+        { "slug": "sql-2-2", "title": "Joining Tables", "order": 2, "file": "sql-sqlite/module-2/lesson-2.mdx" }
+      ]
+    },
+    {
+      "slug": "sql-module-3",
+      "title": "Changing Data",
+      "order": 3,
+      "lessons": [
+        { "slug": "sql-3-1", "title": "Insert, Update and Delete", "order": 1, "file": "sql-sqlite/module-3/lesson-1.mdx" }
+      ]
+    }
+  ]
+}

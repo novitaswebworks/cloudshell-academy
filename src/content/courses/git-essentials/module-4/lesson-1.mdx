@@ -1,0 +1,114 @@
+---
+title: "The Negotiator"
+setup: |
+  [ -d /workspace/conflict-lab ] || (
+    git init -q /workspace/conflict-lab && cd /workspace/conflict-lab &&
+    printf 'PORT=3000\n' > app.config && git add app.config && git commit -qm "Add app config" &&
+    git checkout -qb teammate && printf 'PORT=8080\n' > app.config && git commit -qam "Use port 8080" &&
+    git checkout -q main && printf 'PORT=5000\n' > app.config && git commit -qam "Use port 5000" &&
+    { git merge teammate >/dev/null 2>&1 || true; }
+  )
+steps:
+  - id: "see-conflict"
+    title: "See which file is in conflict"
+    expectedCommand: "cd conflict-lab && git status"
+    ranCommand: "git status"
+  - id: "view-conflict"
+    title: "View the conflict markers"
+    expectedCommand: "cat app.config"
+    ranCommand: "cat app.config"
+  - id: "resolve-commit"
+    title: "Resolve the conflict and finish the merge"
+    expectedCommand: "git add app.config && git commit -m 'Resolve port conflict'"
+    validationCommand: "cd /workspace/conflict-lab && ! grep -q '<<<<<<<' app.config && [ -z \"$(git ls-files -u)\" ] && [ ! -f .git/MERGE_HEAD ]"
+---
+
+# Lesson 1: The Negotiator (Merge Conflicts)
+
+What happens when two people edit the **same line** of the same file? Git can't decide which version to keep. It raises its hands and says: "You figure it out." This is a **merge conflict**.
+
+### When Do Conflicts Happen?
+
+Conflicts occur when:
+*   Two branches modify the **same line** of the same file.
+*   One branch deletes a file that the other modified.
+*   Both branches add a file with the same name.
+
+### What a Conflict Looks Like
+
+When Git encounters a conflict, it marks the file with special **conflict markers**:
+
+```
+<<<<<<< HEAD
+const port = 3000;
+=======
+const port = 8080;
+>>>>>>> feature/new-port
+```
+
+*   `<<<<<<< HEAD` — **Your** current branch's version.
+*   `=======` — The divider between the two versions.
+*   `>>>>>>> feature/new-port` — The **incoming** branch's version.
+
+### How to Resolve a Conflict
+
+#### Step 1: Identify the conflicting files
+```bash
+git status
+# You'll see: "both modified: app.config"
+```
+
+#### Step 2: Open the file and decide
+Edit the file to keep the version you want. Remove the conflict markers:
+
+```javascript
+// BEFORE (with conflict markers):
+<<<<<<< HEAD
+const port = 3000;
+=======
+const port = 8080;
+>>>>>>> feature/new-port
+
+// AFTER (your decision):
+const port = 8080;
+```
+
+#### Step 3: Mark as resolved
+```bash
+git add app.config
+```
+
+#### Step 4: Complete the merge
+```bash
+git commit -m "Resolve port conflict, use 8080"
+```
+
+### Tips for Resolving Conflicts
+
+*   🧠 **Understand both sides** before choosing.
+*   📞 **Talk to the other developer** if you're unsure.
+*   ✅ **Run tests** after resolving to make sure nothing broke.
+*   🔍 **Use `git diff`** to double-check your resolution.
+
+<Terminal />
+
+### Mission Objective
+
+Experience your first merge conflict:
+
+Your lab has a practice repository, `conflict-lab`, stopped in the middle of a merge: you changed the port to 5000, a teammate changed it to 8080.
+
+1.  **See the conflict:** Run `cd conflict-lab` and then `git status`. Git lists `app.config` as "both modified".
+2.  **Read the markers:** Run `cat app.config` to see both versions between the conflict markers.
+3.  **Resolve it:** Edit `app.config` (for example with `nano app.config`) so it holds the one port you want and no markers, then run `git add app.config && git commit -m 'Resolve port conflict'`.
+
+---
+
+<Quiz 
+  question="What do the '<<<<<<< HEAD' markers in a file indicate?"
+  options={["The file is corrupted", "A merge conflict that needs manual resolution", "The file is binary", "Git is deleting the file"]}
+  correctAnswer={1}
+/>
+
+### Real-World Wisdom
+Senior engineers say: "The best way to handle merge conflicts is to **prevent them**." Keep branches short-lived, merge frequently, and communicate with your team about which files you're editing.

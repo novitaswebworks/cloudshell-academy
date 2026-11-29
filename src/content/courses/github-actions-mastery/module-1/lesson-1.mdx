@@ -1,0 +1,39 @@
+---
+title: "Clear for Takeoff: What is CI/CD?"
+description: "Understand the concepts of Continuous Integration and Continuous Deployment."
+steps:
+  - id: "echo-understanding"
+    title: "Acknowledge the Flight Path"
+    description: "Type `echo 'Pilot ready for takeoff'` in the terminal."
+    expectedCommand: "echo 'Pilot ready for takeoff'"
+    ranCommand: "echo 'Pilot ready for takeoff'"
+---
+
+# Altitude 1: Flight Fundamentals
+
+Welcome to the **Flight Manual**, Pilot. In the old days of software, releasing a new version was slow, manual, and dangerous. Engineers had to copy files by hand, run tests manually, and hope nothing broke.
+
+**CI/CD** is the auto-pilot for software delivery.
+
+### Tactical Intel: The Auto-Pilot
+*   **CI (Continuous Integration):** Every time a team member pushes code, the auto-pilot takes over. It automatically "integrates" the code, builds the app, and runs tests to ensure no one broke the wings.
+*   **CD (Continuous Deployment):** If the tests pass, the auto-pilot automatically "deploys" the code to the server. Zero manual work.
+
+### Why GitHub Actions?
+GitHub Actions is the cockpit of your repository. It allows you to write simple scripts (Workflows) that tell the auto-pilot exactly what to do when code is pushed.
+
+<Terminal />
+
+### Tactical Objectives
+1.  **Pilot Check:** Type `echo "Pilot ready for takeoff"` to signal that you understand the goal of automation.
+
+---
+
+<Quiz 
+  question="What is the main goal of CI/CD?"
+  options={["To make engineers work more", "To automate building, testing, and deploying code", "To delete the codebase", "To slow down the release process"]}
+  correctAnswer={1}
+/>
+
+### Pilot's Insight
+GitHub Actions uses a language called **YAML**. It’s like a checklist for the auto-pilot. In the next mission, we’ll learn how to write your first flight plan!

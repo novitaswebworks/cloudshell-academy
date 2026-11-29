@@ -1,0 +1,43 @@
+---
+title: "Multi-Stage Docker Builds"
+steps:
+  - id: "create-multistage-dockerfile"
+    title: "Create a Multi-Stage Dockerfile"
+    expectedCommand: "grep 'FROM' Dockerfile | wc -l | grep 2"
+    validationCommand: "grep 'FROM' Dockerfile | wc -l | grep 2"
+  - id: "copy-artifact"
+    title: "Copying the Binary Only"
+    expectedCommand: "grep 'COPY --from' Dockerfile"
+    validationCommand: "grep 'COPY --from' Dockerfile"
+---
+
+# Module 9: Production Optimization
+
+In production, image size matters. A smaller image is faster to download and more secure (fewer tools for hackers).
+
+### Step 1: Multi-Stage Builds
+Multi-stage builds allow you to use one large image for *building* your app, and a tiny image for *running* it. 
+
+**Example:**
+```dockerfile
+# Stage 1: Build
+FROM node:18 AS builder
+WORKDIR /app
+COPY . .
+RUN npm install && npm run build
+
+# Stage 2: Production
+FROM node:18-alpine
+COPY --from=builder /app/dist /app/dist
+CMD ["node", "/app/dist/main.js"]
+```
+
+**Mission:** Create a `Dockerfile` with two `FROM` instructions to practice the multi-stage pattern.
+
+<Terminal />
+
+<Quiz 
+  question="Why do we use multi-stage builds?"
+  options={["To make the build slower", "To reduce the final image size", "To use more memory", "To keep all build tools in the final image"]}
+  correctAnswer={1}
+/>

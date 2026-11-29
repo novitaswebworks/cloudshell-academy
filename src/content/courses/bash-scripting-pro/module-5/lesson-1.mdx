@@ -1,0 +1,39 @@
+---
+title: "Building a Backup Script"
+description: "Combine everything you've learned to write a practical backup script."
+steps:
+  - id: "write-backup"
+    title: "Write backup.sh"
+    description: "Create a script that takes a directory as `$1`, creates a `tar.gz` archive of it, and saves it in `/tmp`."
+    expectedCommand: "cat backup.sh"
+    validationCommand: "grep -q 'tar' backup.sh"
+  - id: "run-backup"
+    title: "Test the script"
+    description: "Create a directory `my_data`, put a file in it, and run your backup script on it."
+    expectedCommand: "./backup.sh my_data"
+    validationCommand: "ls /tmp | grep -q 'tar.gz'"
+---
+
+# Practical Automation
+
+Let's put your new skills to the test by writing a script that creates compressed backups of directories.
+
+## The `tar` Command
+`tar` (Tape Archive) is the standard tool for combining files into a single archive, often compressed with `gzip`.
+
+```bash
+# Create a gzip compressed archive
+tar -czvf backup.tar.gz /path/to/directory
+```
+
+## The Goal
+Your script should:
+1. Accept a directory path as the first argument (`$1`).
+2. Check if that directory exists using an `if` statement.
+3. If it doesn't exist, `echo` an error and `exit 1`.
+4. If it does exist, create a `tar.gz` archive of it in the `/tmp` directory.
+5. Use `$(date +%Y%m%d)` to add the current date to the backup filename.
+
+Give it a try!
+
+<Terminal />

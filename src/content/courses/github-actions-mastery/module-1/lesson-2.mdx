@@ -1,0 +1,36 @@
+---
+title: "YAML Basics"
+description: "Learn the syntax used to write GitHub Actions workflows."
+steps:
+  - id: "create-yaml"
+    title: "Create a YAML file"
+    description: "Create a file named `config.yml` with a key `name` and value `CI`."
+    expectedCommand: "echo 'name: CI' > config.yml"
+    validationCommand: "grep -q 'name: CI' config.yml"
+---
+
+# YAML Basics
+
+YAML (YAML Ain't Markup Language) is a human-readable data serialization format. GitHub Actions workflows are written entirely in YAML.
+
+## Key-Value Pairs
+```yaml
+name: "My Workflow"
+on: push
+```
+
+## Lists/Arrays
+Lists use a hyphen (`-`) followed by a space.
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+      - name: Run tests
+```
+
+## Indentation is Critical!
+YAML uses indentation (spaces, never tabs) to denote structure. Incorrect indentation will cause your pipeline to fail before it even runs.
+
+<Terminal />

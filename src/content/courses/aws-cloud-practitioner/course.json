@@ -1,0 +1,93 @@
+{
+  "slug": "aws-cloud-practitioner",
+  "title": "Sky-High Systems: The AWS Odyssey",
+  "description": "Leave the ground behind. Navigate the vast expanse of the Amazon cloud, harness its power, and build empires in the sky.",
+  "published": true,
+  "modules": [
+    {
+      "slug": "aws-module-1",
+      "title": "Sector 1: The Infinite Warehouse (S3)",
+      "order": 1,
+      "lessons": [
+        {
+          "slug": "aws-1-1",
+          "title": "Claiming Your Space: Creating a Bucket",
+          "order": 1,
+          "file": "aws-cloud-practitioner/module-1/lesson-1.mdx"
+        },
+        {
+          "slug": "aws-1-2",
+          "title": "Smuggling Data: Uploading Objects",
+          "order": 2,
+          "file": "aws-cloud-practitioner/module-1/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "aws-module-2",
+      "title": "Sector 2: Digital Identity (IAM)",
+      "order": 2,
+      "lessons": [
+        {
+          "slug": "aws-2-1",
+          "title": "Forging Identities: Creating Users",
+          "order": 1,
+          "file": "aws-cloud-practitioner/module-2/lesson-1.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "aws-module-3",
+      "title": "Sector 3: The Engine Room (EC2)",
+      "order": 3,
+      "lessons": [
+        {
+          "slug": "aws-3-1",
+          "title": "Ignition: Launching an Instance",
+          "order": 1,
+          "file": "aws-cloud-practitioner/module-3/lesson-1.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "aws-module-4",
+      "title": "Sector 4: The Archive (DynamoDB)",
+      "order": 4,
+      "lessons": [
+        {
+          "slug": "aws-4-1",
+          "title": "Deep Storage: NoSQL with DynamoDB",
+          "order": 1,
+          "file": "aws-cloud-practitioner/module-4/lesson-1.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "aws-module-5",
+      "title": "Sector 5: Ghost in the Cloud (Lambda)",
+      "order": 5,
+      "lessons": [
+        {
+          "slug": "aws-5-1",
+          "title": "Shadow Deployment: Serverless Functions",
+          "order": 1,
+          "file": "aws-cloud-practitioner/module-5/lesson-1.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "aws-module-6",
+      "title": "Sector 6: Signal & Noise (SQS)",
+      "order": 6,
+      "lessons": [
+        {
+          "slug": "aws-6-1",
+          "title": "Encrypted Mail: Messaging with SQS",
+          "order": 1,
+          "file": "aws-cloud-practitioner/module-6/lesson-1.mdx"
+        }
+      ]
+    }
+  ],
+  "logoUrl": "https://cdn.simpleicons.org/amazonaws/white"
+}

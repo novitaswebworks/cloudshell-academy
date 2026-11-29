@@ -1,0 +1,125 @@
+---
+title: "The Backup Artist"
+steps:
+  - id: "backup-volume"
+    title: "Backup a volume to a tar file"
+    expectedCommand: "docker run --rm -v app-data:/data -v $(pwd):/backup alpine tar czf /backup/data-backup.tar.gz /data"
+    validationCommand: "test -f data-backup.tar.gz"
+  - id: "list-volume-files"
+    title: "List files inside a volume"
+    expectedCommand: "docker run --rm -v app-data:/data alpine ls -la /data"
+    ranCommand: "docker run --rm -v app-data:/data alpine ls -la /data"
+  - id: "check-disk"
+    title: "Check Docker disk usage"
+    expectedCommand: "docker system df"
+    ranCommand: "docker system df"
+---
+
+# Lesson 2: The Backup Artist (Volume Operations)
+
+Data is only as safe as your **last backup**. In Docker, volumes need the same care as any database — regular backups, monitoring, and cleanup.
+
+### Backing Up a Volume
+
+Docker doesn't have a built-in `docker volume backup` command. Instead, you use a helper container:
+
+```bash
+docker run --rm \
+  -v app-data:/data \
+  -v $(pwd):/backup \
+  alpine tar czf /backup/data-backup.tar.gz /data
+```
+
+What this does:
+1.  Starts a temporary Alpine container.
+2.  Mounts the `app-data` volume at `/data`.
+3.  Mounts your current directory at `/backup`.
+4.  Creates a compressed archive of the volume contents.
+5.  `--rm` auto-removes the helper container when done.
+
+### Restoring a Volume
+
+```bash
+# Create a fresh volume
+docker volume create app-data-restored
+
+# Restore from backup
+docker run --rm \
+  -v app-data-restored:/data \
+  -v $(pwd):/backup \
+  alpine tar xzf /backup/data-backup.tar.gz -C /
+```
+
+### Exploring Volume Contents
+
+Sometimes you just need to peek inside:
+
+```bash
+# List files
+docker run --rm -v app-data:/data alpine ls -la /data
+
+# Read a specific file
+docker run --rm -v app-data:/data alpine cat /data/config.json
+
+# Get a shell to browse
+docker run --rm -it -v app-data:/data alpine sh
+```
+
+### Docker Disk Usage
+
+Docker can eat up disk space fast. Monitor it:
+
+```bash
+docker system df
+```
+
+```
+TYPE            TOTAL    ACTIVE   SIZE      RECLAIMABLE
+Images          15       3        4.2GB     3.1GB (73%)
+Containers      5        2        150MB     120MB (80%)
+Local Volumes   8        2        2.1GB     1.8GB (85%)
+Build Cache     -        -        500MB     500MB
+```
+
+### The Nuclear Option: Full Cleanup
+
+```bash
+# Remove stopped containers, unused images, networks, and volumes
+docker system prune -a --volumes
+```
+
+⚠️ **Warning:** This removes everything not currently in use!
+
+### Development Workflow with Bind Mounts
+
+For local development, bind mounts give you **live reloading**:
+
+```bash
+docker run -d \
+  --name dev-server \
+  -v $(pwd)/src:/app/src \
+  -v $(pwd)/package.json:/app/package.json \
+  -p 3000:3000 \
+  node:18-alpine \
+  sh -c "cd /app && npm install && npm run dev"
+```
+
+Edit files on your laptop → changes appear instantly in the container.
+
+<Terminal />
+
+### Mission Objective
+
+Master volume operations:
+
+1.  **Backup:** Run the backup command to archive your volume to `data-backup.tar.gz`.
+2.  **Explore:** List files inside the volume with a helper container.
+3.  **Monitor:** Run `docker system df` to check disk usage.
+
+---
+
+<Quiz 
+  question="How do you backup a Docker volume?"
+  options={["docker volume backup", "docker export", "Use a helper container with tar", "docker cp"]}
+  correctAnswer={2}
+/>

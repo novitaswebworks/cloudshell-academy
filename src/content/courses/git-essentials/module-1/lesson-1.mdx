@@ -1,0 +1,52 @@
+---
+title: "The First Anchor: git init"
+steps:
+  - id: "init-repo"
+    title: "Initialize the Time Machine"
+    expectedCommand: "git init"
+    validationCommand: "test -d .git"
+  - id: "check-status"
+    title: "Check the Chronology Status"
+    expectedCommand: "git status"
+    ranCommand: "git status"
+  - id: "configure-name"
+    title: "Establish Your Identity"
+    expectedCommand: "git config user.name 'DevOps Cadet'"
+    validationCommand: "git config user.name | grep 'DevOps Cadet'"
+---
+
+# Protocol 1: Anchoring Reality
+
+Welcome, **Architect**. What if you could **travel back in time** to any version of your code? What if every change you ever made was recorded, and you could undo mistakes with a single command? 
+
+That's the power of **Git**. It is the "Time Machine" of the software world.
+
+### Tactical Intel: Why Git?
+In DevOps, we treat infrastructure like code. That means we need a way to track every change to our servers. If a change breaks production, we don't panic—we simply rewind the timeline to a moment when everything was working.
+
+### The Architect's Workflow
+Think of Git like a high-tech camera:
+1.  **Working Directory:** Your actual files (the scene you're shooting).
+2.  **Staging Area:** The "Ready" position (framing the photo).
+3.  **Repository:** The permanent album (the saved photo).
+
+### Directive: Initialize the Machine
+To start tracking a project, you must "anchor" it using `git init`. This creates a hidden `.git` folder that will store the entire history of your universe.
+
+<Terminal />
+
+### Tactical Objectives
+1.  **Drop the Anchor:** Run `git init` to initialize your project.
+2.  **Scan the Timeline:** Run `git status` to see what Git is currently watching.
+3.  **Identify Yourself:** Run `git config user.name "Architect"` so history knows who made the changes.
+
+---
+
+<Quiz 
+  question="What is the purpose of 'git init'?"
+  options={["To delete a file", "To start tracking changes in a folder", "To connect to the internet", "To speed up the computer"]}
+  correctAnswer={1}
+/>
+
+### Architect's Insight
+Git was created by **Linus Torvalds** (the same man who built Linux). He needed a tool powerful enough to manage the thousands of changes being made to Linux every day. He built the first version of Git in just two weeks!

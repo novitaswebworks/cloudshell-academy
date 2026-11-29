@@ -1,0 +1,51 @@
+---
+title: "Loops (For/While)"
+description: "Iterate over lists and files using bash loops."
+steps:
+  - id: "write-loop"
+    title: "Create a loop script"
+    description: "Create `loop.sh` that loops from 1 to 3 and echos 'Number X' where X is the loop variable."
+    expectedCommand: "cat loop.sh"
+    validationCommand: "grep -q 'for' loop.sh && grep -q 'Number' loop.sh"
+  - id: "run-loop"
+    title: "Run the loop"
+    description: "Execute the loop script to see the sequence."
+    expectedCommand: "./loop.sh"
+    validationCommand: "chmod +x loop.sh && ./loop.sh | grep -q 'Number 3'"
+---
+
+# Loops in Bash
+
+Loops are essential for automating repetitive tasks, like processing a batch of files.
+
+## For Loops
+
+You can loop over a list of items or a sequence of numbers.
+
+```bash
+#!/bin/bash
+
+# Looping through a specific list
+for color in red blue green; do
+    echo "Color: $color"
+done
+
+# Looping through a range
+for i in {1..5}; do
+    echo "Processing batch $i..."
+done
+```
+
+## While Loops
+
+While loops run as long as a condition is true. They are often used to read files line by line.
+
+```bash
+count=1
+while [ $count -le 3 ]; do
+    echo "Count is $count"
+    ((count++))
+done
+```
+
+<Terminal />

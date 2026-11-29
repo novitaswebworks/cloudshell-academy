@@ -1,0 +1,45 @@
+---
+title: "Claiming Your Space: Creating a Bucket"
+description: "Learn how to provision an Amazon S3 Bucket using the AWS CLI."
+steps:
+  - id: "aws-ping"
+    title: "Link to the Satellite Uplink"
+    description: "Check if your terminal can communicate with the AWS Cloud. Run `aws s3 ls`."
+    expectedCommand: "aws s3 ls"
+    validationCommand: "aws s3 ls"
+  - id: "create-bucket"
+    title: "Build your first Warehouse"
+    description: "Use the `aws s3 mb` (make bucket) command to create a bucket named `s3://cyber-ops-data`."
+    expectedCommand: "aws s3 mb s3://cyber-ops-data"
+    validationCommand: "aws s3 ls | grep -q 'cyber-ops-data'"
+---
+
+# Sector 1: The Infinite Warehouse (S3)
+
+Welcome to the **AWS Odyssey**, Operative. You are no longer tethered to a single server. You now have access to the most powerful infrastructure on Earth: **The Amazon Cloud**.
+
+### Tactical Intel: What is S3?
+Think of **Amazon S3** as an infinite warehouse in the sky. You don't have to worry about "disk space." You just drop your data in, and it stays there forever, protected by the strongest security on the planet.
+
+*   **Buckets:** These are your shipping containers. You store your data inside them.
+*   **Objects:** These are your files (images, logs, secrets).
+
+### Mission Objective: Claim Your Space
+To store data in the cloud, you must first create a **Bucket**. But beware: Bucket names must be **globally unique**. No two operatives in the entire world can have the same bucket name!
+
+<Terminal />
+
+### Tactical Objectives
+1.  **Establish Uplink:** Run `aws s3 ls` to see if your terminal is connected to the cloud satellite.
+2.  **Claim Territory:** Run `aws s3 mb s3://cyber-ops-data` to build your first infinite warehouse.
+
+---
+
+<Quiz 
+  question="What is the basic storage unit in Amazon S3?"
+  options={["A folder", "A partition", "A Bucket", "A database"]}
+  correctAnswer={2}
+/>
+
+### Operative's Insight
+S3 stands for **Simple Storage Service**. It is "Simple" because you don't manage any servers. You just pay for what you store. It is the backbone of almost every major website in the world.

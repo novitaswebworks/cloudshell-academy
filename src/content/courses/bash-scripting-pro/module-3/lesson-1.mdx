@@ -1,0 +1,44 @@
+---
+title: "Writing Functions"
+description: "Organize your bash scripts by writing reusable functions and handling arguments."
+steps:
+  - id: "write-func"
+    title: "Write a function"
+    description: "Create `func.sh` that defines a function `greet` taking one argument and echoing 'Hello [ARG]'."
+    expectedCommand: "cat func.sh"
+    validationCommand: "grep -q 'greet()' func.sh || grep -q 'function greet' func.sh"
+  - id: "call-func"
+    title: "Call the function"
+    description: "Make sure you call the function at the bottom of your script passing a name, e.g., `greet Alice`, and run it."
+    expectedCommand: "./func.sh"
+    validationCommand: "chmod +x func.sh && ./func.sh | grep -q 'Hello'"
+---
+
+# Functions & Arguments
+
+As your scripts grow, you'll want to organize your code into reusable blocks.
+
+## Positional Arguments
+When a script or function is executed, it can receive arguments.
+- `$1`, `$2`, `$3`: The first, second, and third arguments.
+- `$@`: All arguments as a list.
+- `$#`: The number of arguments passed.
+
+## Writing Functions
+Bash functions look a lot like functions in other languages, but they don't have a specific `return` keyword for returning strings (they return exit codes instead). To "return" data, you `echo` it.
+
+```bash
+#!/bin/bash
+
+# Define the function
+greet() {
+    local NAME=$1
+    echo "Hello $NAME, welcome to the server!"
+}
+
+# Call the function
+greet "Alice"
+greet "Bob"
+```
+
+<Terminal />

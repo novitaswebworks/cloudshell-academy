@@ -1,0 +1,32 @@
+---
+title: "Controlled Demolition"
+steps:
+  - id: "terraform-destroy"
+    title: "Destroy the Infrastructure"
+    expectedCommand: "terraform destroy -auto-approve"
+    validationCommand: "! aws s3 ls | grep -q 'terraform-mission-bucket'"
+---
+
+# Module 2: Controlled Demolition
+
+A true Architect knows when to build and when to burn. In DevOps, we don't leave "trash" lying around. If you don't need a server anymore, you delete it to save money and stay secure.
+
+### Tactical Intel: Why `destroy`?
+One of the biggest mistakes in the cloud is leaving resources running that you've forgotten about. This leads to massive bills. Terraform makes cleanup as easy as creation.
+
+### The Directive
+You need to wipe all traces of your mission from the cloud.
+
+**Mission:** Run the destruction command.
+Run: `terraform destroy -auto-approve`
+
+<Terminal />
+
+### Tactical Insight: The - Sign
+If you were to run `terraform plan -destroy`, you would see a red `-` sign. This is the opposite of the green `+` sign we saw during creation. It means "This resource is being removed."
+
+<Quiz 
+  question="What is the safest way to remove all resources managed by a Terraform project?"
+  options={["Delete the code file", "Run terraform destroy", "Delete the AWS account", "Shut down the computer"]}
+  correctAnswer={1}
+/>

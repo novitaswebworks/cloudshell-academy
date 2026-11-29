@@ -1,0 +1,242 @@
+{
+  "slug": "linux-basics",
+  "title": "Terminal Tactics: Survival in the Shell",
+  "description": "Infiltrate the core. Master the command line, bypass security, and seize control of the filesystem. Your survival depends on the shell.",
+  "published": true,
+  "modules": [
+    {
+      "slug": "linux-module-1",
+      "title": "Phase 1: Shadow Navigation",
+      "order": 1,
+      "lessons": [
+        {
+          "slug": "linux-1-1",
+          "title": "Ghost Protocol: Finding the Blackbox",
+          "order": 1,
+          "file": "linux-basics/module-1/lesson-1.mdx"
+        },
+        {
+          "slug": "linux-1-2",
+          "title": "The Hidden World: Seeing the Unseen",
+          "order": 2,
+          "file": "linux-basics/module-1/lesson-2.mdx"
+        },
+        {
+          "slug": "linux-1-3",
+          "title": "File Surgery: Modifying Reality",
+          "order": 3,
+          "file": "linux-basics/module-1/lesson-3.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "linux-module-2",
+      "title": "Phase 2: The Iron Gate (Permissions)",
+      "order": 2,
+      "lessons": [
+        {
+          "slug": "linux-2-1",
+          "title": "The Gatekeeper: Identity Theft",
+          "order": 1,
+          "file": "linux-basics/module-2/lesson-1.mdx"
+        },
+        {
+          "slug": "linux-2-2",
+          "title": "Permission Override: Cracking the Code",
+          "order": 2,
+          "file": "linux-basics/module-2/lesson-2.mdx"
+        },
+        {
+          "slug": "linux-2-3",
+          "title": "The Secret Envelope: Encryption 101",
+          "order": 3,
+          "file": "linux-basics/module-2/lesson-3.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "linux-module-3",
+      "title": "Phase 3: Ghost in the Machine (Processes)",
+      "order": 3,
+      "lessons": [
+        {
+          "slug": "linux-3-1",
+          "title": "Process Stalking: Hunting the Rogue PID",
+          "order": 1,
+          "file": "linux-basics/module-3/lesson-1.mdx"
+        },
+        {
+          "slug": "linux-3-2",
+          "title": "The Juggler: Background Operations",
+          "order": 2,
+          "file": "linux-basics/module-3/lesson-2.mdx"
+        },
+        {
+          "slug": "linux-3-3",
+          "title": "Kill Signal: Ending the Rebellion",
+          "order": 3,
+          "file": "linux-basics/module-3/lesson-3.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "linux-module-4",
+      "title": "Phase 4: Deep Net (Networking)",
+      "order": 4,
+      "lessons": [
+        {
+          "slug": "linux-4-1",
+          "title": "Digital Postman: IP & Routing",
+          "order": 1,
+          "file": "linux-basics/module-4/lesson-1.mdx"
+        },
+        {
+          "slug": "linux-4-2",
+          "title": "Wire Inspector: Ports & Services",
+          "order": 2,
+          "file": "linux-basics/module-4/lesson-2.mdx"
+        },
+        {
+          "slug": "linux-4-3",
+          "title": "The Firewall: Blocking Infiltration",
+          "order": 3,
+          "file": "linux-basics/module-4/lesson-3.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "linux-module-5",
+      "title": "Phase 5: Resource Acquisition (Software)",
+      "order": 5,
+      "lessons": [
+        {
+          "slug": "linux-5-1",
+          "title": "The Armory: Package Managers",
+          "order": 1,
+          "file": "linux-basics/module-5/lesson-1.mdx"
+        },
+        {
+          "slug": "linux-5-2",
+          "title": "The Librarian: Dependencies",
+          "order": 2,
+          "file": "linux-basics/module-5/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "linux-module-6",
+      "title": "Phase 6: Automatic Sentinels (Automation)",
+      "order": 6,
+      "lessons": [
+        {
+          "slug": "linux-6-1",
+          "title": "Script Initiation: Automation 101",
+          "order": 1,
+          "file": "linux-basics/module-6/lesson-1.mdx"
+        },
+        {
+          "slug": "linux-6-2",
+          "title": "Logic Gates: Conditionals",
+          "order": 2,
+          "file": "linux-basics/module-6/lesson-2.mdx"
+        },
+        {
+          "slug": "linux-6-3",
+          "title": "Cycle Core: Loops",
+          "order": 3,
+          "file": "linux-basics/module-6/lesson-3.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "linux-module-7",
+      "title": "Phase 7: Data Stream (Piping)",
+      "order": 7,
+      "lessons": [
+        {
+          "slug": "linux-7-1",
+          "title": "Pipeline: Redirecting Power",
+          "order": 1,
+          "file": "linux-basics/module-7/lesson-1.mdx"
+        },
+        {
+          "slug": "linux-7-2",
+          "title": "The Filter: Parsing Intelligence",
+          "order": 2,
+          "file": "linux-basics/module-7/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "linux-module-8",
+      "title": "Phase 8: Terminal Scribing (Text)",
+      "order": 8,
+      "lessons": [
+        {
+          "slug": "linux-8-1",
+          "title": "Nano Pulse: Rapid Editing",
+          "order": 1,
+          "file": "linux-basics/module-8/lesson-1.mdx"
+        },
+        {
+          "slug": "linux-8-2",
+          "title": "Vim Strike: Precision Surgery",
+          "order": 2,
+          "file": "linux-basics/module-8/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "linux-module-9",
+      "title": "Phase 9: Structural Core (Storage)",
+      "order": 9,
+      "lessons": [
+        {
+          "slug": "linux-9-1",
+          "title": "The Architect: Disk Partitioning",
+          "order": 1,
+          "file": "linux-basics/module-9/lesson-1.mdx"
+        },
+        {
+          "slug": "linux-9-2",
+          "title": "Data Compression: Deep Freeze",
+          "order": 2,
+          "file": "linux-basics/module-9/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "linux-module-10",
+      "title": "Phase 10: Final Extraction",
+      "order": 10,
+      "lessons": [
+        {
+          "slug": "linux-10-1",
+          "title": "The Rig: Server Setup",
+          "order": 1,
+          "file": "linux-basics/module-10/lesson-1.mdx"
+        },
+        {
+          "slug": "linux-10-2",
+          "title": "Post-Mortem: Troubleshooting",
+          "order": 2,
+          "file": "linux-basics/module-10/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "linux-module-11",
+      "title": "Phase 11: Remote Infiltration (SSH)",
+      "order": 11,
+      "lessons": [
+        {
+          "slug": "linux-11-1",
+          "title": "Zero-Trust: The Master Key",
+          "order": 1,
+          "file": "linux-basics/module-11/lesson-1.mdx"
+        }
+      ]
+    }
+  ],
+  "logoUrl": "https://cdn.simpleicons.org/linux/white"
+}

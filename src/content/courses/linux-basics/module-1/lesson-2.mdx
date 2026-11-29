@@ -1,0 +1,64 @@
+---
+title: "The Shadow World: Seeing the Unseen"
+setup: |
+  cd /workspace
+  [ -f .secret_config ] || printf 'ACCESS_CODE=ORION-7\nNOTE=Hidden files start with a dot.\n' > .secret_config
+steps:
+  - id: "show-hidden"
+    title: "Reveal hidden files"
+    expectedCommand: "ls -a"
+    ranCommand: "ls -a"
+  - id: "find-config"
+    title: "Find a specific config file"
+    expectedCommand: "find . -name '.secret_config'"
+    ranCommand: "find . -name '.secret_config'"
+  - id: "inspect-dotfile"
+    title: "Read the contents of the hidden file"
+    expectedCommand: "cat .secret_config"
+    ranCommand: "cat .secret_config"
+---
+
+# The Shadow World: Seeing the Unseen
+
+Listen up, **Recruit**. In the world of Cyber Ops, the most valuable intel is never left out in the open. It’s hidden in plain sight.
+
+### Tactical Intel: Hidden Files
+In Linux, any file that starts with a `.` (dot) is **invisible** to standard scans. These are called **Dotfiles**. Think of them as hidden compartments in a spy's briefcase. They store your tools' secrets and configurations.
+
+Examples of hidden cargo:
+*   `.bashrc` — The DNA of your terminal.
+*   `.ssh/` — The vault where your master keys are kept.
+
+### Directive: The All-Seeing Eye (`ls -a`)
+A standard `ls` scan will miss these files. To see the full reality of the directory, you must use the `-a` flag (short for **All**).
+
+```bash
+ls -a
+```
+
+### Directive: Tactical Search (`find`)
+When a server has millions of files, you don't guess. You hunt. The `find` command is your thermal vision.
+
+```bash
+find . -name ".secret_config"
+```
+
+<Terminal />
+
+### Mission Objective
+A double agent left a hidden configuration file in this sector. Your job:
+
+1.  **Reveal the Shadows:** Run `ls -a` to see everything.
+2.  **Locate the Target:** Use `find . -name ".secret_config"` to pinpoint it.
+3.  **Extract the Intel:** Use `cat .secret_config` to read the message inside.
+
+---
+
+<Quiz 
+  question="What character indicates a file is hidden in Linux?"
+  options={["# (Hash)", "$ (Dollar)", ". (Dot)", "! (Bang)"]}
+  correctAnswer={2}
+/>
+
+### Tactical Tip
+Combine your powers! `ls -la` gives you a **Long-form scan of All files**, including shadows. It’s the standard for any professional operative.

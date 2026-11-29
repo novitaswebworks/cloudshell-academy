@@ -1,0 +1,11 @@
+Nov 29 09:00:01 web-01 CRON[1201]: (root) CMD (/usr/local/bin/backup.sh)
+Nov 29 09:02:14 web-01 nginx[880]: 10.0.0.12 - - "GET /health HTTP/1.1" 200
+Nov 29 09:05:33 web-01 app[1302]: ERROR database connection refused (attempt 1)
+Nov 29 09:05:38 web-01 app[1302]: ERROR database connection refused (attempt 2)
+Nov 29 09:05:43 web-01 app[1302]: INFO database connection established
+Nov 29 09:12:09 web-01 kernel: [ 3021.114] eth0: link up, 1000 Mbps
+Nov 29 09:20:45 web-01 sshd[1410]: Failed password for invalid user admin from 203.0.113.7 port 52214
+Nov 29 09:20:51 web-01 sshd[1410]: Failed password for invalid user admin from 203.0.113.7 port 52216
+Nov 29 09:31:02 web-01 app[1302]: WARN disk usage at 82% on /var
+Nov 29 09:44:17 web-01 app[1302]: ERROR payment service timeout after 30s
+Nov 29 10:00:01 web-01 CRON[1588]: (root) CMD (/usr/local/bin/backup.sh)

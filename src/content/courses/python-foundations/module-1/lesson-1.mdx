@@ -1,0 +1,76 @@
+---
+title: "Hello, Python"
+description: "Run Python in the terminal and write your first program in a file."
+steps:
+  - id: "check-version"
+    title: "Check which Python you have"
+    expectedCommand: "python3 --version"
+    ranCommand: "python3 --version"
+  - id: "write-hello"
+    title: "Write hello.py that prints Hello, World!"
+    expectedCommand: "nano hello.py"
+    validationCommand: "test -f /workspace/hello.py && grep -q 'print' /workspace/hello.py"
+  - id: "run-hello"
+    title: "Run your program"
+    expectedCommand: "python3 hello.py"
+    validationCommand: "[ \"$(python3 /workspace/hello.py 2>&1)\" = 'Hello, World!' ]"
+---
+
+# Hello, Python
+
+Python is one of the most popular programming languages in the world. People use it to build websites, analyse data, automate boring tasks and train AI models. It reads almost like English, which makes it a great first language.
+
+In this course you will write every program yourself, in a real terminal, and the lesson checks that it actually runs.
+
+## Is Python installed?
+
+Your lab already has Python. Ask it which version it is:
+
+```bash
+python3 --version
+```
+
+You should see something like `Python 3.12.3`. On Linux the command is `python3` (with the 3).
+
+## Your first program
+
+A Python program is just a text file that ends in `.py`. Python reads it from top to bottom and does what each line says.
+
+The `print()` function shows text on the screen. Text goes inside quotes:
+
+```python
+print("Hello, World!")
+```
+
+## Writing the file with nano
+
+`nano` is a simple text editor that runs inside the terminal. Open a new file with:
+
+```bash
+nano hello.py
+```
+
+Type the line `print("Hello, World!")`. Then save and leave:
+
+- Press **Ctrl + O** and then **Enter** to save.
+- Press **Ctrl + X** to exit.
+
+Check it saved with `cat hello.py`. If nothing prints, the file is empty: open it again and save.
+
+## Running it
+
+Tell Python to run your file:
+
+```bash
+python3 hello.py
+```
+
+If you see `Hello, World!`, congratulations: you are a programmer. If you see an error, read the last line of it. A common one is `SyntaxError`, which usually means a missing quote or bracket.
+
+<Terminal />
+
+<Quiz
+  question="What does print() do?"
+  options={["Sends a file to a printer", "Shows text on the screen", "Saves your program", "Deletes a line"]}
+  correctAnswer={1}
+/>

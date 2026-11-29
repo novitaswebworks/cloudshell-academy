@@ -1,0 +1,76 @@
+---
+title: "The Watchdog"
+steps:
+  - id: "check-memory"
+    title: "Check available memory"
+    expectedCommand: "free -h"
+    ranCommand: "free -h"
+  - id: "check-disk"
+    title: "Check disk usage"
+    expectedCommand: "df -h"
+    ranCommand: "df -h"
+  - id: "check-folder-size"
+    title: "Find the size of the /var directory"
+    expectedCommand: "du -sh /var"
+    ranCommand: "du -sh /var"
+---
+
+# Lesson 3: The Watchdog (System Monitoring)
+
+At 3 AM, an alert fires: **"Server unresponsive."** Before panicking, a good DevOps engineer checks the vitals — just like a doctor with a stethoscope. Is it out of memory? Is the disk full? Is a process eating all the CPU?
+
+### The Vital Signs
+
+#### 1. Memory: `free -h`
+Shows how much RAM is being used and how much is available.
+
+```
+              total    used    free    shared    buff/cache   available
+Mem:           7.8G    3.2G    1.1G       0B        3.4G       4.3G
+```
+
+The `-h` flag means **human-readable** (GB instead of bytes).
+
+#### 2. Disk Space: `df -h`
+Shows how full each disk partition is.
+
+```
+Filesystem      Size  Used  Avail  Use%  Mounted on
+/dev/sda1        50G   32G    18G   64%  /
+```
+
+If `Use%` hits 100%, your server **stops working**.
+
+#### 3. Directory Size: `du -sh`
+Find out how much space a specific folder is consuming.
+
+```bash
+du -sh /var/log
+```
+
+*   `-s` — Summary (don't list every sub-file).
+*   `-h` — Human-readable.
+
+#### 4. Live Monitoring: `top` / `htop`
+Like a heart monitor, `top` shows you **real-time** CPU and memory usage per process. `htop` is the prettier, interactive version.
+
+<Terminal />
+
+### Mission Objective
+
+The server is slow. Diagnose the issue:
+
+1.  **Check the pulse:** Run `free -h` to see memory status.
+2.  **Scan the storage:** Run `df -h` to check if any disk is full.
+3.  **Find the culprit:** Run `du -sh /var` to see if logs are eating up space.
+
+---
+
+<Quiz 
+  question="What does 'df -h' show you?"
+  options={["Running processes", "Disk space usage", "Memory usage", "Network connections"]}
+  correctAnswer={1}
+/>
+
+### Pro Tip
+A full `/var/log` directory is one of the most common causes of server crashes. Set up **log rotation** (`logrotate`) to prevent this!

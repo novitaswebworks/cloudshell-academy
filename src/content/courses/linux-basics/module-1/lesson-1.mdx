@@ -1,0 +1,46 @@
+---
+title: "Ghost Protocol: Finding the Blackbox"
+setup: |
+  cd /workspace
+  [ -f blackbox.secret ] || { head -c 512 /dev/urandom > blackbox.secret; chmod 600 blackbox.secret; }
+  [ -f briefing.txt ] || printf 'Something in this folder is hiding.\nA plain ls will not show you enough. Look closer.\n' > briefing.txt
+steps:
+  - id: "check-files"
+    title: "Infiltrate the Directory"
+    expectedCommand: "ls"
+    ranCommand: "ls"
+  - id: "find-secret"
+    title: "Locate the Encrypted Blackbox"
+    expectedCommand: "ls -l"
+    ranCommand: "ls -l"
+---
+
+# Ghost Protocol: Finding the Blackbox
+
+Listen up, **Recruit**. You've been dropped into a compromised server at *CloudCorp HQ*. Our internal agents have hidden a critical data packet—the **Blackbox**—somewhere in this directory.
+
+Your mission is simple but vital: Infiltrate the terminal and find that file.
+
+### Tactical Overview: The Terminal
+The terminal is your only friend in the field. It’s a direct link to the machine's core. No mouse, no icons, just pure power.
+
+### Your First Directive: `ls`
+The command `ls` (List) is your primary recon tool. Use it to see what’s standing in your way.
+
+<Terminal />
+
+### Mission Objective
+There is a secret file in this folder. Use the `ls` command to reveal its location.
+
+<Quiz 
+  question="Which command did you use to scan the directory?"
+  options={["list", "scan", "ls", "search"]}
+  correctAnswer={2}
+/>
+
+### Tactical Intel: Why `ls`?
+In the field, you cannot trust what you see on the surface. `ls` reveals the truth of the filesystem. Professionals use `ls -l` for deep scans to see file ownership and size.
+
+---
+
+**Directive:** Proceed with caution. Use `ls -l` to find the details of the Blackbox.

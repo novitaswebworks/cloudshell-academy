@@ -1,0 +1,64 @@
+---
+title: "Counting and Totals"
+description: "Summarise data with COUNT, SUM and GROUP BY."
+setup: |
+  cd /workspace
+  [ -f shop.db ] || sqlite3 shop.db < /opt/labs/shop.sql
+steps:
+  - id: "per-city"
+    title: "q4.sql: how many customers live in each city"
+    expectedCommand: "sqlite3 shop.db < q4.sql"
+    validationCommand: "cd /workspace && [ -f q4.sql ] && diff <(sqlite3 shop.db < q4.sql 2>&1) <(sqlite3 shop.db 'SELECT city, COUNT(*) FROM customers GROUP BY city ORDER BY city;') > /dev/null"
+  - id: "per-product"
+    title: "q5.sql: total sales per product, biggest first"
+    expectedCommand: "sqlite3 shop.db < q5.sql"
+    validationCommand: "cd /workspace && [ -f q5.sql ] && diff <(sqlite3 shop.db < q5.sql 2>&1) <(sqlite3 shop.db 'SELECT product, SUM(amount) FROM orders GROUP BY product ORDER BY SUM(amount) DESC;') > /dev/null"
+---
+
+# Counting and Totals
+
+Lists of rows answer "which?". Managers usually ask "how many?" and "how much?". SQL answers those with **aggregate functions**.
+
+## Aggregate functions
+
+- `COUNT(*)` counts rows.
+- `SUM(amount)` adds up a column.
+- `AVG(amount)` gives the average.
+- `MIN(amount)` and `MAX(amount)` give the smallest and largest value.
+
+```sql
+SELECT COUNT(*) FROM orders;          -- how many orders?
+SELECT SUM(amount) FROM orders;       -- total sales
+SELECT MAX(amount) FROM orders;       -- the biggest single order
+```
+
+## GROUP BY: one result per group
+
+`GROUP BY` splits the rows into groups and runs the aggregate once per group:
+
+```sql
+SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id;
+```
+
+This gives one row per customer, with how many orders each placed. The columns you `SELECT` should be either the grouped column or an aggregate.
+
+You can sort by an aggregate too:
+
+```sql
+SELECT customer_id, SUM(amount) FROM orders
+GROUP BY customer_id
+ORDER BY SUM(amount) DESC;
+```
+
+## Your tasks
+
+1. In `q4.sql`: for each **city**, how many customers live there. Show `city` then the count, sorted by city **A to Z**.
+2. In `q5.sql`: for each **product**, the total of all its order amounts. Show `product` then the total, **largest total first**.
+
+<Terminal />
+
+<Quiz
+  question="What does GROUP BY city do?"
+  options={["Sorts the rows by city", "Removes duplicate cities", "Puts rows with the same city together so an aggregate runs once per city", "Deletes cities"]}
+  correctAnswer={2}
+/>

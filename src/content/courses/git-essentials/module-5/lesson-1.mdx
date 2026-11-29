@@ -1,0 +1,99 @@
+---
+title: "The Cloud Vault"
+steps:
+  - id: "add-remote"
+    title: "Add a remote repository"
+    expectedCommand: "git remote add origin https://github.com/cloudcorp/webapp.git"
+    validationCommand: "git remote -v | grep origin"
+  - id: "view-remotes"
+    title: "View all remote connections"
+    expectedCommand: "git remote -v"
+    ranCommand: "git remote -v"
+  - id: "clone-repo"
+    title: "Clone a repository"
+    expectedCommand: "git clone https://github.com/cloudcorp/webapp.git"
+    ranCommand: "git clone https://github.com/cloudcorp/webapp.git"
+---
+
+# Lesson 1: The Cloud Vault (Remote Repositories)
+
+So far, your Git repository lives only on your local machine. What happens if your laptop dies? What if your teammate needs the code? You need a **remote repository** — a copy of your project stored in the cloud.
+
+### What is a Remote?
+
+A remote is a Git repository hosted on a server (GitHub, GitLab, Bitbucket). It acts as the **single source of truth** that your entire team shares.
+
+```
+Your Laptop              GitHub (Remote)           Teammate's Laptop
+┌──────────┐    push →   ┌──────────┐    ← clone  ┌──────────┐
+│ Local    │ ──────────→ │  Origin  │ ←────────── │  Local   │
+│ Repo     │ ←────────── │  (cloud) │ ──────────→ │  Repo    │
+└──────────┘    ← pull   └──────────┘    push →   └──────────┘
+```
+
+### Connecting to a Remote: `git remote`
+
+```bash
+git remote add origin https://github.com/cloudcorp/webapp.git
+```
+
+*   `origin` — The conventional name for the primary remote (you can name it anything).
+*   The URL — Where the remote repository lives.
+
+### Key Remote Commands
+
+| Command | What It Does |
+|---------|-------------|
+| `git remote -v` | List all remotes with URLs |
+| `git remote add <name> <url>` | Connect to a new remote |
+| `git remote remove <name>` | Disconnect a remote |
+| `git remote rename old new` | Rename a remote |
+
+### Pushing Code: `git push`
+
+Send your local commits to the remote:
+
+```bash
+git push origin main             # Push main branch to origin
+git push -u origin main          # Push AND set up tracking (first time)
+git push                         # Push to tracked remote (after -u)
+```
+
+The `-u` flag sets up **tracking**, so future pushes only need `git push`.
+
+### Pulling Code: `git pull`
+
+Download and merge changes from the remote:
+
+```bash
+git pull origin main             # Fetch + merge from remote
+git pull                         # Pull from tracked remote
+```
+
+### Cloning a Repository: `git clone`
+
+Download an entire repository for the first time:
+
+```bash
+git clone https://github.com/cloudcorp/webapp.git
+```
+
+This creates a local copy with the full history and automatically sets up `origin`.
+
+<Terminal />
+
+### Mission Objective
+
+Connect your project to the cloud:
+
+1.  **Connect:** Add a remote with `git remote add origin https://github.com/cloudcorp/webapp.git`.
+2.  **Verify:** Run `git remote -v` to confirm the connection.
+3.  **Clone:** Practice cloning with `git clone https://github.com/cloudcorp/webapp.git`.
+
+---
+
+<Quiz 
+  question="What does 'git push -u origin main' do?"
+  options={["Deletes the main branch", "Pulls changes from remote", "Pushes to remote AND sets up tracking", "Creates a new remote"]}
+  correctAnswer={2}
+/>

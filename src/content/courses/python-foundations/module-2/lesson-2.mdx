@@ -1,0 +1,85 @@
+---
+title: "Repeating with Loops"
+description: "Use for and while loops to repeat work without copying code."
+steps:
+  - id: "countdown"
+    title: "Write countdown.py: 5, 4, 3, 2, 1, Liftoff!"
+    expectedCommand: "python3 countdown.py"
+    validationCommand: "[ \"$(python3 /workspace/countdown.py 2>&1)\" = \"$(printf '5\\n4\\n3\\n2\\n1\\nLiftoff!')\" ]"
+  - id: "times-table"
+    title: "Write table.py: the times table for any number"
+    expectedCommand: "echo 7 | python3 table.py"
+    validationCommand: |
+      cd /workspace && for n in 7 3; do
+        want=$(for i in $(seq 1 10); do echo "$n x $i = $((n * i))"; done)
+        got=$(echo "$n" | python3 table.py 2>&1)
+        [ "$got" = "$want" ] || { echo "for $n the output did not match"; exit 1; }
+      done
+---
+
+# Repeating with Loops
+
+Computers are brilliant at doing the same thing many times. A **loop** repeats a block of code so you do not have to copy it.
+
+## for loops and range()
+
+`range(1, 6)` produces the numbers 1, 2, 3, 4, 5. It stops **before** the second number.
+
+```python
+for i in range(1, 6):
+    print(i)
+```
+
+Each time round, `i` takes the next value. The indented lines run once per value.
+
+`range` can also count down if you give it a negative step:
+
+```python
+for i in range(10, 0, -1):
+    print(i)   # 10, 9, 8 ... 1
+```
+
+## while loops
+
+A `while` loop repeats as long as its condition stays true:
+
+```python
+n = 3
+while n > 0:
+    print(n)
+    n = n - 1
+```
+
+Be careful: if the condition never becomes false, the loop runs forever. Press **Ctrl + C** in the terminal to stop a runaway program.
+
+## Your tasks
+
+1. **countdown.py** prints these six lines, exactly:
+
+   ```text
+   5
+   4
+   3
+   2
+   1
+   Liftoff!
+   ```
+
+2. **table.py** reads a number with `int(input())` and prints its times table from 1 to 10 in this format:
+
+   ```text
+   7 x 1 = 7
+   7 x 2 = 14
+   ...
+   7 x 10 = 70
+   ```
+
+   An f-string such as `f"{n} x {i} = {n * i}"` builds each line. The check tries more than one number, so do not hard-code 7.
+
+<Terminal />
+
+<Quiz
+  question="Which numbers does range(2, 5) produce?"
+  options={["2, 3, 4, 5", "2, 3, 4", "3, 4, 5", "5, 4, 3, 2"]}
+  correctAnswer={1}
+/>

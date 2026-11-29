@@ -1,0 +1,34 @@
+---
+title: "The Digital Postman"
+steps:
+  - id: "check-ip"
+    title: "Find your internal IP address"
+    expectedCommand: "hostname -I"
+    ranCommand: "hostname -I"
+  - id: "test-connection"
+    title: "Ping Google to test connectivity"
+    expectedCommand: "ping -c 4 google.com"
+    ranCommand: "ping -c 4 google.com"
+---
+
+# Lesson 5: The Digital Postman (Networking)
+
+Servers need to talk to each other. Understanding basic networking is what separates a "user" from a "DevOps Engineer".
+
+### Essential Networking Tools
+*   `ip addr`: Shows your network interfaces and IP addresses.
+*   `ping`: Checks if another server is "awake".
+*   `curl`: Downloads content from the web (essential for APIs).
+
+<Terminal />
+
+### Mission Objective
+Check if this container has internet access by pinging a public server.
+
+---
+
+<Quiz 
+  question="Which command is used to download a file from a URL?"
+  options={["get", "download", "curl", "ping"]}
+  correctAnswer={2}
+/>

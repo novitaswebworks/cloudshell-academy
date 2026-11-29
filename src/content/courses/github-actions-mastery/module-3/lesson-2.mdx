@@ -1,0 +1,38 @@
+---
+title: "Managing Secrets"
+description: "Keep API keys and tokens secure in CI/CD."
+steps:
+  - id: "use-secret"
+    title: "Use a secret in a workflow"
+    expectedCommand: "nano .github/workflows/deploy.yml"
+    validationCommand: "actionlint .github/workflows/deploy.yml && grep -q 'secrets.API_KEY' .github/workflows/deploy.yml"
+---
+
+# Managing Secrets
+
+Never hardcode API keys, database passwords, or deployment tokens in your code or YAML files!
+
+GitHub provides **Repository Secrets**. These are encrypted environment variables that you configure in the repository settings (Settings > Secrets and variables > Actions).
+
+## Accessing Secrets
+Secrets are accessed via the `${{ secrets.SECRET_NAME }}` context.
+
+```yaml
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to AWS
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: |
+          aws s3 cp build/ s3://my-bucket/ --recursive
+```
+
+GitHub automatically redacts secrets from the action logs, replacing them with `***`.
+
+### Your mission
+Create `.github/workflows/deploy.yml`: a workflow on `push` with one job whose step reads the secret through `env:` (`API_KEY: ${{ secrets.API_KEY }}`) and never prints it. The check runs `actionlint`, the standard linter for GitHub workflow files, so the file must be a complete, valid workflow (with `on:` and `jobs:`), not a single line.
+
+<Terminal />

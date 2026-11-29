@@ -1,0 +1,76 @@
+---
+title: "Your First Query"
+description: "Open a database, look around, and write your first SELECT."
+setup: |
+  cd /workspace
+  [ -f shop.db ] || sqlite3 shop.db < /opt/labs/shop.sql
+steps:
+  - id: "open-db"
+    title: "Open the shop database"
+    expectedCommand: "sqlite3 shop.db"
+    ranCommand: "sqlite3 shop.db"
+  - id: "first-select"
+    title: "Save a query in q1.sql: every customer's name and city"
+    expectedCommand: "sqlite3 shop.db < q1.sql"
+    validationCommand: "cd /workspace && [ -f q1.sql ] && diff <(sqlite3 shop.db < q1.sql 2>&1) <(sqlite3 shop.db 'SELECT name, city FROM customers;') > /dev/null"
+---
+
+# Your First Query
+
+Almost every app you use keeps its data in a **database**: your orders, your messages, your bank balance. **SQL** (Structured Query Language) is how you ask a database questions. It is one of the most useful skills in tech, for developers and analysts alike.
+
+Your lab has a small shop database called `shop.db`, made with **SQLite**, a database that lives in a single file.
+
+## Tables, rows and columns
+
+A database holds **tables**, which look like spreadsheets. This shop has two:
+
+- `customers`, with the columns `id`, `name`, `city` and `joined`.
+- `orders`, with the columns `id`, `customer_id`, `product`, `amount` and `ordered_on`.
+
+Each **row** is one customer or one order.
+
+## Looking around
+
+Open the database:
+
+```bash
+sqlite3 shop.db
+```
+
+The prompt changes to `sqlite>`. Try these:
+
+```sql
+.tables
+SELECT * FROM customers;
+```
+
+`.tables` lists the tables. `SELECT * FROM customers;` shows every column (`*`) of every row. Every SQL statement ends with a semicolon `;`. Type `.quit` to leave.
+
+## Choosing columns
+
+You rarely need every column. Name the ones you want, separated by commas:
+
+```sql
+SELECT name, joined FROM customers;
+```
+
+## Saving queries in files
+
+Writing queries in a file lets you edit and re-run them. Create `q1.sql` with `nano q1.sql` and type your query. Save with **Ctrl + O**, press **Enter** to keep the name, then leave with **Ctrl + X**. Check it saved with `cat q1.sql`; if it prints nothing, the file is empty, so open it again and save. Then run it:
+
+```bash
+sqlite3 shop.db < q1.sql
+```
+
+## Your task
+
+Save a query in `q1.sql` that shows the **name and city** of every customer, in that order of columns. The check runs your file and compares the result with the right answer.
+
+<Terminal />
+
+<Quiz
+  question="What does SELECT * FROM orders; return?"
+  options={["Only the first order", "Every column of every row in orders", "The number of orders", "The names of the columns"]}
+  correctAnswer={1}
+/>

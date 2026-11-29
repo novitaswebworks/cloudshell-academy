@@ -1,0 +1,174 @@
+{
+  "slug": "docker-fundamentals",
+  "title": "Containment Breach: The Architect's Ship",
+  "description": "Stop worrying about 'it works on my machine.' Build impenetrable digital vaults and ship your code in fortified containers across the internet.",
+  "published": true,
+  "modules": [
+    {
+      "slug": "docker-module-1",
+      "title": "Zone 1: The Isolation Chamber",
+      "order": 1,
+      "lessons": [
+        {
+          "slug": "docker-1-1",
+          "title": "First Contact: Your First Container",
+          "order": 1,
+          "file": "docker-fundamentals/module-1/lesson-1.mdx"
+        },
+        {
+          "slug": "docker-1-2",
+          "title": "Deep Dive: Inside the Chamber",
+          "order": 2,
+          "file": "docker-fundamentals/module-1/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "docker-module-2",
+      "title": "Zone 2: Structural Blueprints (Images)",
+      "order": 2,
+      "lessons": [
+        {
+          "slug": "docker-2-1",
+          "title": "The Blueprint: Dockerfiles",
+          "order": 1,
+          "file": "docker-fundamentals/module-2/lesson-1.mdx"
+        },
+        {
+          "slug": "docker-2-2",
+          "title": "The Assembly Line: Layering",
+          "order": 2,
+          "file": "docker-fundamentals/module-2/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "docker-module-3",
+      "title": "Zone 3: Life Cycle Management",
+      "order": 3,
+      "lessons": [
+        {
+          "slug": "docker-3-1",
+          "title": "The Puppet Master: Controlling Containers",
+          "order": 1,
+          "file": "docker-fundamentals/module-3/lesson-1.mdx"
+        },
+        {
+          "slug": "docker-3-2",
+          "title": "The Black Box: Logging & Inspection",
+          "order": 2,
+          "file": "docker-fundamentals/module-3/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "docker-module-4",
+      "title": "Zone 4: Subterranean Networks",
+      "order": 4,
+      "lessons": [
+        {
+          "slug": "docker-4-1",
+          "title": "The Bridge Builder: Basic Networking",
+          "order": 1,
+          "file": "docker-fundamentals/module-4/lesson-1.mdx"
+        },
+        {
+          "slug": "docker-4-2",
+          "title": "The Port Authority: Mapping Ports",
+          "order": 2,
+          "file": "docker-fundamentals/module-4/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "docker-module-5",
+      "title": "Zone 5: The Eternal Archive (Volumes)",
+      "order": 5,
+      "lessons": [
+        {
+          "slug": "docker-5-1",
+          "title": "The Vault: Persistent Storage",
+          "order": 1,
+          "file": "docker-fundamentals/module-5/lesson-1.mdx"
+        },
+        {
+          "slug": "docker-5-2",
+          "title": "The Backup Artist: Data Migration",
+          "order": 2,
+          "file": "docker-fundamentals/module-5/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "docker-module-6",
+      "title": "Zone 6: Fleet Operations (Compose)",
+      "order": 6,
+      "lessons": [
+        {
+          "slug": "docker-6-1",
+          "title": "The Orchestra Conductor: YAML Specs",
+          "order": 1,
+          "file": "docker-fundamentals/module-6/lesson-1.mdx"
+        },
+        {
+          "slug": "docker-6-2",
+          "title": "The Full Stack: Multi-Container Apps",
+          "order": 2,
+          "file": "docker-fundamentals/module-6/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "docker-module-7",
+      "title": "Zone 7: Global Distribution",
+      "order": 7,
+      "lessons": [
+        {
+          "slug": "docker-7-1",
+          "title": "The Warehouse: Docker Hub",
+          "order": 1,
+          "file": "docker-fundamentals/module-7/lesson-1.mdx"
+        },
+        {
+          "slug": "docker-7-2",
+          "title": "The Release Manager: Deployment",
+          "order": 2,
+          "file": "docker-fundamentals/module-7/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "docker-module-8",
+      "title": "Zone 8: The Iron Curtain (Security)",
+      "order": 8,
+      "lessons": [
+        {
+          "slug": "docker-8-1",
+          "title": "The Minimalist: Small Images",
+          "order": 1,
+          "file": "docker-fundamentals/module-8/lesson-1.mdx"
+        },
+        {
+          "slug": "docker-8-2",
+          "title": "The Security Guard: Vulnerability Scanning",
+          "order": 2,
+          "file": "docker-fundamentals/module-8/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "docker-module-9",
+      "title": "Zone 9: Pro Optimization",
+      "order": 9,
+      "lessons": [
+        {
+          "slug": "docker-9-1",
+          "title": "Multi-Stage Docker Builds",
+          "order": 1,
+          "file": "docker-fundamentals/module-9/lesson-1.mdx"
+        }
+      ]
+    }
+  ],
+  "logoUrl": "https://cdn.simpleicons.org/docker/white"
+}

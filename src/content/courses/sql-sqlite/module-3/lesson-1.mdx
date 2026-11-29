@@ -1,0 +1,72 @@
+---
+title: "Insert, Update and Delete"
+description: "Add, change and remove rows, safely, on a practice copy of the shop."
+setup: |
+  cd /workspace
+  [ -f shop.db ] || sqlite3 shop.db < /opt/labs/shop.sql
+  [ -f practice.db ] || cp shop.db practice.db
+steps:
+  - id: "insert"
+    title: "Add Neha Joshi from Nagpur, joined 2024-10-01"
+    expectedCommand: "sqlite3 practice.db"
+    validationCommand: "[ \"$(sqlite3 /workspace/practice.db \"SELECT COUNT(*) FROM customers WHERE name = 'Neha Joshi' AND city = 'Nagpur' AND joined = '2024-10-01';\")\" = 1 ]"
+  - id: "update"
+    title: "Liam Carter moved to Manchester"
+    expectedCommand: "sqlite3 practice.db"
+    validationCommand: "[ \"$(sqlite3 /workspace/practice.db \"SELECT city FROM customers WHERE name = 'Liam Carter';\")\" = Manchester ] && [ \"$(sqlite3 /workspace/practice.db \"SELECT COUNT(*) FROM customers WHERE city = 'Manchester';\")\" = 1 ]"
+  - id: "delete"
+    title: "Remove Tom Becker, who never ordered"
+    expectedCommand: "sqlite3 practice.db"
+    validationCommand: "[ \"$(sqlite3 /workspace/practice.db \"SELECT COUNT(*) FROM customers WHERE name = 'Tom Becker';\")\" = 0 ] && [ \"$(sqlite3 /workspace/practice.db 'SELECT COUNT(*) FROM customers;')\" -ge 8 ]"
+---
+
+# Insert, Update and Delete
+
+So far you have only read data. Now you will change it. This lesson works on `practice.db`, a copy of the shop, so `shop.db` stays as it was. Open it with:
+
+```bash
+sqlite3 practice.db
+```
+
+## INSERT: add a row
+
+```sql
+INSERT INTO customers (name, city, joined)
+VALUES ('Kiran Das', 'Kolkata', '2024-09-30');
+```
+
+You list the columns, then the values in the same order. The `id` fills itself in.
+
+## UPDATE: change rows
+
+```sql
+UPDATE customers SET city = 'Chennai' WHERE name = 'Kiran Das';
+```
+
+**Always** include a `WHERE`. Without it, `UPDATE` changes **every** row in the table: every customer would suddenly live in Chennai.
+
+## DELETE: remove rows
+
+```sql
+DELETE FROM customers WHERE name = 'Kiran Das';
+```
+
+The same warning applies, even more strongly: `DELETE FROM customers;` with no `WHERE` empties the whole table. A good habit is to run the matching `SELECT` first, check it returns exactly the rows you mean, and then change `SELECT *` into `DELETE`.
+
+## Your tasks
+
+In `practice.db`:
+
+1. **Add** a customer called `Neha Joshi`, from `Nagpur`, who joined on `2024-10-01`.
+2. **Update** `Liam Carter`: he has moved to `Manchester`.
+3. **Delete** `Tom Becker`, who never placed an order.
+
+The checks look at the data itself, so it does not matter whether you type the commands at the `sqlite>` prompt or run them from a file. If something goes wrong, delete `practice.db` and restart the lab to get a fresh copy.
+
+<Terminal />
+
+<Quiz
+  question="What happens if you run UPDATE customers SET city = 'Goa'; with no WHERE?"
+  options={["Nothing, SQL refuses", "Only the first customer changes", "Every customer's city becomes Goa", "A new customer is added"]}
+  correctAnswer={2}
+/>

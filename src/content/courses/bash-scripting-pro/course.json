@@ -1,0 +1,112 @@
+{
+  "slug": "bash-scripting-pro",
+  "title": "The Automator's Grimoire: Scripting Wizardry",
+  "description": "Stop typing, start summoning. Learn to weave complex shell scripts that automate your will and control the machine like a digital sorcerer.",
+  "published": true,
+  "modules": [
+    {
+      "slug": "bash-module-1",
+      "title": "Circle 1: Summoning Basics",
+      "order": 1,
+      "lessons": [
+        {
+          "slug": "bash-1-1",
+          "title": "The First Incantation",
+          "order": 1,
+          "file": "bash-scripting-pro/module-1/lesson-1.mdx"
+        },
+        {
+          "slug": "bash-1-2",
+          "title": "Variables: The Mana of Scripts",
+          "order": 2,
+          "file": "bash-scripting-pro/module-1/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "bash-module-2",
+      "title": "Circle 2: The Flow of Power (Control)",
+      "order": 2,
+      "lessons": [
+        {
+          "slug": "bash-2-1",
+          "title": "Decision Runes: If/Else",
+          "order": 1,
+          "file": "bash-scripting-pro/module-2/lesson-1.mdx"
+        },
+        {
+          "slug": "bash-2-2",
+          "title": "Infinite Loops: For/While",
+          "order": 2,
+          "file": "bash-scripting-pro/module-2/lesson-2.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "bash-module-3",
+      "title": "Circle 3: Rituals (Functions)",
+      "order": 3,
+      "lessons": [
+        {
+          "slug": "bash-3-1",
+          "title": "Reusable Spells: Writing Functions",
+          "order": 1,
+          "file": "bash-scripting-pro/module-3/lesson-1.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "bash-module-4",
+      "title": "Circle 4: Text Alchemist (Processing)",
+      "order": 4,
+      "lessons": [
+        {
+          "slug": "bash-4-1",
+          "title": "Grep, Sed, and Awk: The Holy Trinity",
+          "order": 1,
+          "file": "bash-scripting-pro/module-4/lesson-1.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "bash-module-5",
+      "title": "Circle 5: Great Works (Automation)",
+      "order": 5,
+      "lessons": [
+        {
+          "slug": "bash-5-1",
+          "title": "The Backup Guardian",
+          "order": 1,
+          "file": "bash-scripting-pro/module-5/lesson-1.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "bash-module-6",
+      "title": "Circle 6: Robust Casting (Error Handling)",
+      "order": 6,
+      "lessons": [
+        {
+          "slug": "bash-6-1",
+          "title": "Fail-Safe Wards: set -e & trap",
+          "order": 1,
+          "file": "bash-scripting-pro/module-6/lesson-1.mdx"
+        }
+      ]
+    },
+    {
+      "slug": "bash-module-7",
+      "title": "Circle 7: Speaking to the Void (APIs)",
+      "order": 7,
+      "lessons": [
+        {
+          "slug": "bash-7-1",
+          "title": "The Alchemist's Mirror: JQ & Curl",
+          "order": 1,
+          "file": "bash-scripting-pro/module-7/lesson-1.mdx"
+        }
+      ]
+    }
+  ],
+  "logoUrl": "https://cdn.simpleicons.org/gnubash/white"
+}

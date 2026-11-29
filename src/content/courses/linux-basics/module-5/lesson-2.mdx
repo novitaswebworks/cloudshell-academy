@@ -1,0 +1,86 @@
+---
+title: "The Librarian"
+steps:
+  - id: "search-package"
+    title: "Search for a package"
+    expectedCommand: "apt-cache search nginx"
+    ranCommand: "apt-cache search nginx"
+  - id: "show-info"
+    title: "View package details"
+    expectedCommand: "apt-cache show curl"
+    ranCommand: "apt-cache show curl"
+  - id: "list-installed"
+    title: "List installed packages"
+    expectedCommand: "dpkg -l | head -20"
+    ranCommand: "dpkg -l | head -20"
+---
+
+# Lesson 2: The Librarian (Advanced Package Management)
+
+You've learned how to install software with `apt`. But a true DevOps engineer needs to **search**, **inspect**, and **manage** packages like a librarian managing a massive library.
+
+### Searching the Catalog: `apt-cache search`
+
+Don't know the exact package name? Search for it:
+
+```bash
+apt-cache search web server
+```
+
+This searches through all available packages and returns matches. You'll see results like:
+```
+nginx - small, powerful, scalable web/reverse proxy server
+apache2 - Apache HTTP Server
+```
+
+### Inspecting a Package: `apt-cache show`
+
+Before installing, check what a package does, its version, dependencies, and size:
+
+```bash
+apt-cache show nginx
+```
+
+This shows:
+*   **Version** — Which version is available.
+*   **Depends** — What other packages it needs.
+*   **Size** — How big the download is.
+*   **Description** — What the software actually does.
+
+### Listing Installed Packages: `dpkg`
+
+`dpkg` is the lower-level package manager behind `apt`. To see what's already installed:
+
+```bash
+dpkg -l               # List ALL installed packages
+dpkg -l | grep nginx  # Search for a specific one
+```
+
+### Removing Packages
+
+```bash
+apt remove nginx          # Remove but keep config files
+apt purge nginx           # Remove everything, including configs
+apt autoremove            # Clean up unused dependencies
+```
+
+<Terminal />
+
+### Mission Objective
+
+You're auditing a server to understand what's installed:
+
+1.  **Search the catalog:** Run `apt-cache search nginx` to find web server packages.
+2.  **Read the details:** Use `apt-cache show curl` to inspect the curl package.
+3.  **Audit the system:** Run `dpkg -l | head -20` to see the first 20 installed packages.
+
+---
+
+<Quiz 
+  question="Which command completely removes a package AND its configuration files?"
+  options={["apt remove", "apt delete", "apt purge", "apt uninstall"]}
+  correctAnswer={2}
+/>
+
+### Pro Tip
+Always run `apt update` before `apt install` to make sure you're getting the latest version. Stale package lists are a common source of "package not found" errors.

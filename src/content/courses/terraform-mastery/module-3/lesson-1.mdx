@@ -1,0 +1,49 @@
+---
+title: "Dynamic Architectures: Input Variables"
+steps:
+  - id: "define-variable"
+    title: "Define an Input Variable"
+    expectedCommand: "grep 'variable' variables.tf"
+    validationCommand: "grep 'variable' variables.tf"
+  - id: "use-variable"
+    title: "Link Variable to Resource"
+    expectedCommand: "grep 'var.' main.tf"
+    validationCommand: "grep 'var.' main.tf"
+---
+
+# Module 3: Dynamic Architectures
+
+Hard-coding names (like "terraform-mission-bucket") is fine for a single mission. but in the real world, you'll need to build the same infrastructure for different environments—Development, Staging, and Production.
+
+### Tactical Intel: Input Variables
+**Variables** allow you to make your blueprints flexible. Instead of writing a new file for every environment, you just pass in a different variable.
+
+### Step 1: Defining the Variable
+We keep our variables in a separate file to keep things organized.
+
+**Mission:** Create a file named `variables.tf` and add this code:
+
+```hcl
+variable "bucket_name" {
+  description = "The name of the mission bucket"
+  type        = string
+  default     = "dynamic-mission-bucket"
+}
+```
+
+### Step 2: Referencing the Variable
+Now, we need to tell our `main.tf` to use this variable instead of the hard-coded name.
+
+**Mission:** Open `main.tf` and change the bucket name line to:
+`bucket = var.bucket_name`
+
+<Terminal />
+
+### Tactical Insight: The variable prefix
+In Terraform, we access variables using the `var.` prefix. This tells the engine to look in your variable definitions for the value.
+
+<Quiz 
+  question="Why do we use variables in Terraform?"
+  options={["To make the code harder to read", "To make blueprints flexible and reusable", "To slow down the deployment", "To encrypt the code"]}
+  correctAnswer={1}
+/>

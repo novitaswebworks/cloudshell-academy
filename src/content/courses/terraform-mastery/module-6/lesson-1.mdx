@@ -1,0 +1,42 @@
+---
+title: "Prefabrication: Building a Module"
+steps:
+  - id: "create-module-dir"
+    title: "Create a Module Structure"
+    expectedCommand: "mkdir -p modules/s3_vault"
+    validationCommand: "test -d modules/s3_vault"
+---
+
+# Module 6: Prefabrication
+
+In a professional operation, we don't rewrite the same code for every project. We use **Modules**.
+
+### Tactical Intel: What is a Module?
+A **Module** is a container for multiple resources that are used together. Think of it like a "Prefab" house—you build it once, and you can place it anywhere in your world with a single line of code.
+
+### The Architect's Best Practice
+By using modules, you ensure that every bucket or server your company builds follows the same security standards.
+
+### Step 1: The Blueprint Folder
+Every module needs its own space.
+
+**Mission:** Create the directory for your first module, the `s3_vault`.
+Run: `mkdir -p modules/s3_vault`
+
+<Terminal />
+
+### Tactical Insight: Reusability
+Once you've built your `s3_vault` module, you can call it from your `main.tf` like this:
+
+```hcl
+module "production_vault" {
+  source = "./modules/s3_vault"
+  # passing variables here
+}
+```
+
+<Quiz 
+  question="What is a 'Module' in Terraform?"
+  options={["A way to delete code", "A package of reusable resources", "A type of server", "A password manager"]}
+  correctAnswer={1}
+/>

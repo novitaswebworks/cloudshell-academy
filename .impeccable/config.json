@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-11-29T08:54:22.978Z",
+        "reason": "Claude: only the terminal and code fragments use it, matching the app's real terminal (InteractiveTerminal.tsx fontFamily 'Geist Mono'), which the layout already loads"
+      }
+    ]
+  }
+}
