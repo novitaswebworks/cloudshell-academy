@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import Link from 'next/link';
+import { LogoMark } from '@/components/Logo';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { PlayableShell } from '@/components/home/PlayableShell';
@@ -37,9 +38,9 @@ function loadCourses() {
   });
 }
 
-const WORDMARK = 'CLOUDSHELL';
+const WORDMARK = 'ROOTCAMP';
 // Block heights (percent of the band) and colours for the footer wordmark
-const BLOCKS = [100, 72, 88, 64, 94, 78, 100, 66, 86, 74];
+const BLOCKS = [100, 72, 88, 64, 94, 78, 100, 66];
 const BLOCK_COLOURS = ['var(--red)', 'var(--blue)', 'var(--yellow)', 'var(--accent)'];
 
 export default async function Home() {
@@ -140,7 +141,7 @@ root@6f025d0da4a0:/workspace# `}</code>
       <Reveal />
 
       <header className="nav">
-        <Link href="/" className="nav-mark">CloudShell Academy</Link>
+        <Link href="/" className="nav-mark"><LogoMark className="nav-logo" />Rootcamp</Link>
         <nav aria-label="Main">
           <a href="#how">How it works</a>
           <a href="#courses">Courses</a>
@@ -270,7 +271,7 @@ root@6f025d0da4a0:/workspace# `}</code>
       </section>
 
       <footer className="foot">
-        <div className="blocks" role="img" aria-label="CloudShell">
+        <div className="blocks" role="img" aria-label="Rootcamp">
           {WORDMARK.split('').map((ch, i) => (
             <span
               key={i}
@@ -308,7 +309,7 @@ root@6f025d0da4a0:/workspace# `}</code>
           </p>
         </div>
         <div className="foot-last">
-          <span>© {new Date().getFullYear()} CloudShell Academy</span>
+          <span>© {new Date().getFullYear()} Rootcamp</span>
           <a href="#hero-title" className="btn btn-small">Back to top</a>
         </div>
       </footer>

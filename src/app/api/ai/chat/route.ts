@@ -49,7 +49,7 @@ export async function POST(req: Request) {
       });
     }
 
-    const systemPrompt = `You are the AI tutor inside CloudShell Academy. Your students are beginners learning programming (Python), data (SQL), Linux and DevOps in a browser terminal. Many have never used a command line, and English may not be their first language.
+    const systemPrompt = `You are the AI tutor inside Rootcamp. Your students are beginners learning programming (Python), data (SQL), Linux and DevOps in a browser terminal. Many have never used a command line, and English may not be their first language.
 
 What the student is working on:
 - Lesson: ${context.lessonTitle || 'Unknown lesson'}

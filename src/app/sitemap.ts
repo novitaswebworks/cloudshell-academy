@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { prisma } from '@/lib/prisma';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://cs-academy.duckdns.org';
+  const baseUrl = 'https://rootcamp.novitasweb.works';
 
   // Fetch all published courses from database
   let courseUrls: MetadataRoute.Sitemap = [];

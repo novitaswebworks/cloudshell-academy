@@ -2,6 +2,7 @@
 
 import { LayoutDashboard, BookOpen, Settings, LogOut, Users } from 'lucide-react';
 import Link from 'next/link';
+import { LogoMark } from '@/components/Logo';
 import { usePathname } from 'next/navigation';
 
 const NAV_ITEMS = [
@@ -37,7 +38,7 @@ export function AdminSidebar() {
       <div className="flex h-16 items-center border-b border-neutral-800 px-6">
         <Link href="/admin" className="flex items-center gap-3">
           <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg">
-            <img src="/icon.png" alt="CloudShell Academy Logo" className="h-full w-full scale-[1.05] object-cover" />
+            <LogoMark className="h-full w-full" title="Rootcamp" />
           </div>
           <span className="text-lg font-bold text-white">Admin Portal</span>
         </Link>

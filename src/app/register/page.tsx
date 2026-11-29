@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { LogoMark } from '@/components/Logo';
 
 export default function RegisterPage() {
   const [formData, setFormData] = useState({ name: '', email: '', password: '', website: '' });
@@ -54,11 +55,11 @@ export default function RegisterPage() {
       <div className="w-full max-w-md rounded-lg bg-white p-8 dark:bg-neutral-900">
         <div className="mb-6 flex justify-center">
           <Link href="/" className="flex h-12 w-12 items-center justify-center rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-            <img src="/icon.png" alt="CloudShell Academy Logo" className="w-full h-full object-cover scale-[1.05]" />
+            <LogoMark className="h-full w-full" title="Rootcamp" />
           </Link>
         </div>
         <h1 className="mb-2 text-2xl font-bold text-neutral-900 dark:text-white">Create an account</h1>
-        <p className="mb-8 text-sm text-neutral-500 dark:text-neutral-400">Join the CloudShell Academy and start learning.</p>
+        <p className="mb-8 text-sm text-neutral-500 dark:text-neutral-400">Join Rootcamp and start learning by typing.</p>
 
         {error && (
           <div className="mb-6 rounded-lg bg-red-50 p-3 text-sm font-medium text-red-600 dark:bg-red-900/20">

@@ -7,7 +7,7 @@ steps:
     validationCommand: "aws iam get-role --role-name lambda-ex"
   - id: "create-function"
     title: "Deploy a Lambda Function"
-    expectedCommand: "echo 'exports.handler = async (event) => { return \"Hello from CloudShell Academy!\"; };' > index.js && zip function.zip index.js && aws lambda create-function --function-name hello-world --zip-file fileb://function.zip --handler index.handler --runtime nodejs18.x --role arn:aws:iam::000000000000:role/lambda-ex"
+    expectedCommand: "echo 'exports.handler = async (event) => { return \"Hello from Rootcamp!\"; };' > index.js && zip function.zip index.js && aws lambda create-function --function-name hello-world --zip-file fileb://function.zip --handler index.handler --runtime nodejs18.x --role arn:aws:iam::000000000000:role/lambda-ex"
     validationCommand: "aws lambda get-function --function-name hello-world"
 ---
 
@@ -27,7 +27,7 @@ Run: `aws iam create-role --role-name lambda-ex --assume-role-policy-document '{
 
 ### Step 2: Deploy the Code
 We'll create a simple JavaScript file, zip it, and upload it as a function.
-Run: `echo 'exports.handler = async (event) => { return "Hello from CloudShell Academy!"; };' > index.js && zip function.zip index.js && aws lambda create-function --function-name hello-world --zip-file fileb://function.zip --handler index.handler --runtime nodejs18.x --role arn:aws:iam::000000000000:role/lambda-ex`
+Run: `echo 'exports.handler = async (event) => { return "Hello from Rootcamp!"; };' > index.js && zip function.zip index.js && aws lambda create-function --function-name hello-world --zip-file fileb://function.zip --handler index.handler --runtime nodejs18.x --role arn:aws:iam::000000000000:role/lambda-ex`
 
 <Terminal />
 

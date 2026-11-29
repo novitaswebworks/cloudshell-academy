@@ -1,8 +1,8 @@
-# ☁️ CloudShell Academy
+# Rootcamp
 
 > **Stop watching videos. Start doing.** Master DevOps, Cloud, and Infrastructure through an interactive, AI-powered laboratory environment.
 
-![CloudShell Academy Banner](https://img.shields.io/badge/Platform-CloudShell_Academy-blue?style=for-the-badge&logo=icloud)
+Live at **https://rootcamp.novitasweb.works**
 ![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -10,9 +10,9 @@
 
 ---
 
-## ✨ Why CloudShell Academy?
+## ✨ Why Rootcamp?
 
-In the world of DevOps, theory isn't enough. **CloudShell Academy** bridges the gap between learning and practice by providing instant, browser-based Linux environments for every lesson. Whether you're mastering the Linux filesystem, orchestrating Docker containers, or deploying to AWS, you do it all in a real shell.
+In the world of DevOps, theory isn't enough. **Rootcamp** bridges the gap between learning and practice by providing instant, browser-based Linux environments for every lesson. Whether you're mastering the Linux filesystem, orchestrating Docker containers, or deploying to AWS, you do it all in a real shell.
 
 ### 🚀 Key Features
 
@@ -26,7 +26,7 @@ In the world of DevOps, theory isn't enough. **CloudShell Academy** bridges the 
 
 ## 🏗️ Architecture
 
-CloudShell Academy is built for scale and performance:
+Rootcamp is built for scale and performance:
 
 - **Frontend**: Next.js 16 with Tailwind CSS for a sleek, responsive dark-mode first experience.
 - **Backend**: Node.js and Prisma (PostgreSQL) managing users, progress, and course content.
@@ -47,7 +47,7 @@ CloudShell Academy is built for scale and performance:
 
 1. **Clone & Install**
    ```bash
-   git clone https://github.com/your-repo/cloudshell-academy.git
+   git clone https://github.com/novitaswebworks/cloudshell-academy.git
    cd cloudshell-academy
    npm install
    ```
@@ -163,7 +163,7 @@ without it the Docker course's terminal shows an error explaining this instead o
 
 ## 🚢 Deployment (AWS)
 
-CloudShell Academy is production-ready. We provide a `setup-server.sh` script to automate deployment on AWS Ubuntu instances, including:
+Rootcamp is production-ready. We provide a `setup-server.sh` script to automate deployment on AWS Ubuntu instances, including:
 - Automatic Docker & Node.js installation.
 - Nginx Reverse Proxy with WebSocket support.
 - DuckDNS Dynamic IP updates.

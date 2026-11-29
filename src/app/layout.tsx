@@ -12,25 +12,25 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "CloudShell Academy | Learn Python, SQL, Linux and DevOps by doing",
-    template: "%s | CloudShell Academy"
+    default: "Rootcamp | Learn Python, SQL, Linux and DevOps by doing",
+    template: "%s | Rootcamp"
   },
   description: "Learn Python, SQL, Linux and DevOps by doing it in a real terminal in your browser. Every lesson runs in your own Linux container, every step is checked, and an AI tutor helps when you are stuck.",
-  keywords: ["Learn Python", "Learn SQL", "Linux", "DevOps", "Docker", "Git", "AWS", "Terraform", "Interactive Learning", "Browser Terminal", "CloudShell"],
-  authors: [{ name: "CloudShell Academy Team" }],
-  creator: "CloudShell Academy",
-  metadataBase: new URL("https://cs-academy.duckdns.org"),
+  keywords: ["Learn Python", "Learn SQL", "Linux", "DevOps", "Docker", "Git", "AWS", "Terraform", "Interactive Learning", "Browser Terminal", "Rootcamp", "Bootcamp"],
+  authors: [{ name: "Rootcamp" }],
+  creator: "Rootcamp",
+  metadataBase: new URL("https://rootcamp.novitasweb.works"),
   openGraph: {
-    title: "CloudShell Academy | Learn Python, SQL, Linux and DevOps by doing",
+    title: "Rootcamp | Learn Python, SQL, Linux and DevOps by doing",
     description: "Learn Python, SQL, Linux and DevOps by doing it in a real terminal in your browser. Every lesson runs in your own Linux container, every step is checked, and an AI tutor helps when you are stuck.",
-    url: "https://cs-academy.duckdns.org",
-    siteName: "CloudShell Academy",
+    url: "https://rootcamp.novitasweb.works",
+    siteName: "Rootcamp",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CloudShell Academy | Learn Python, SQL, Linux and DevOps by doing",
+    title: "Rootcamp | Learn Python, SQL, Linux and DevOps by doing",
     description: "Learn Python, SQL, Linux and DevOps by doing it in a real terminal in your browser. Every lesson runs in your own Linux container, every step is checked, and an AI tutor helps when you are stuck.",
   },
   robots: {

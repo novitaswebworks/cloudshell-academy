@@ -1,7 +1,7 @@
 import CommunityClient from '@/components/community/CommunityClient';
 
 export const metadata = {
-  title: 'Community - CloudShell Academy',
+  title: 'Community',
   description: 'Connect with fellow learners and track your progress on the leaderboard.',
 };
 

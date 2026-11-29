@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: "Log In",
-  description: "Log in to your CloudShell Academy account to pick up your courses where you left off."
+  description: "Log in to your Rootcamp account to pick up your courses where you left off."
 };
 
 export default function LoginLayout({

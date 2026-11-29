@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/admin/', '/api/', '/settings/'],
     },
-    sitemap: 'https://cs-academy.duckdns.org/sitemap.xml',
+    sitemap: 'https://rootcamp.novitasweb.works/sitemap.xml',
   };
 }
