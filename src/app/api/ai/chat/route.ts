@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
+import { rateLimit, waitMessage } from '@/lib/rateLimit';
 
 // Any OpenAI-compatible chat API works: Groq, OpenRouter, Google Gemini, a local Ollama.
 // Set AI_BASE_URL, AI_API_KEY and AI_MODEL in .env (see README). GEMINI_API_KEY alone still works.
@@ -25,6 +26,14 @@ export async function POST(req: Request) {
     const session = await getServerSession(authOptions);
     if (!session) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    // Keeps the free AI quota for everyone: 20 questions per 10 minutes and 150 a day per student
+    for (const [key, max, windowSec] of [[`ai:${session.user.id}`, 20, 600], [`ai-day:${session.user.id}`, 150, 86_400]] as const) {
+      const limit = await rateLimit(key, max, windowSec);
+      if (!limit.ok) {
+        return NextResponse.json({ response: `You've asked a lot of questions in a short time. ${waitMessage(limit.retryAfterSec).replace('Too many attempts. ', '')} Meanwhile, the lesson's hints can help.` });
+      }
     }
 
     const { message, context = {}, history = [] } = await req.json();

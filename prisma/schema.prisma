@@ -108,3 +108,10 @@ model CloudLab {
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 }
+
+// Fixed-window counters for rate limits (sign-in, sign-up, AI tutor, labs)
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+}

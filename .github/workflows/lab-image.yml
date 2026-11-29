@@ -33,10 +33,23 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: labs
+          target: lab
           platforms: linux/amd64
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/cloudshell-lab:1
             ${{ secrets.DOCKERHUB_USERNAME }}/cloudshell-lab:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      # The Docker course's image: the lab above plus a Docker engine
+      - uses: docker/build-push-action@v6
+        with:
+          context: labs
+          target: docker
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/cloudshell-lab-docker:1
+            ${{ secrets.DOCKERHUB_USERNAME }}/cloudshell-lab-docker:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

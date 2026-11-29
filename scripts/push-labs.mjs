@@ -11,5 +11,5 @@ if (!user) {
 }
 const tag = `${user}/cloudshell-lab:1`;
 console.log(`Building and pushing ${tag} for linux/amd64 ...`);
-const r = spawnSync('docker', ['buildx', 'build', '--platform', 'linux/amd64', '-t', tag, '--push', 'labs'], { stdio: 'inherit' });
+const r = spawnSync('docker', ['buildx', 'build', '--platform', 'linux/amd64', '--target', 'lab', '-t', tag, '--push', 'labs'], { stdio: 'inherit' });
 process.exit(r.status ?? 1);

@@ -2,7 +2,7 @@ import { StringDecoder } from 'string_decoder';
 import type { WebSocket } from 'ws';
 import type { Process } from '@docker/sandboxes';
 import { prisma } from './prisma';
-import { LAB_ENV, keepAlive, runningSandbox, verifyTerminalToken } from './cloudLabs';
+import { keepAlive, labEnv, runningSandbox, verifyTerminalToken } from './cloudLabs';
 
 // Connects a browser terminal (a WebSocket) to a cloud lab's shell. Used by the self-hosted gateway and by the
 // /terminal route on Vercel, where connections end at the function's time limit: so each lab keeps ONE shell,
@@ -34,7 +34,7 @@ async function labShell(sandboxName: string): Promise<{ proc: Process; reattache
     args: ['/bin/bash'],
     pty: { initialSize: { rows: 24, cols: 80 } },
     workingDir: '/workspace',
-    env: { ...LAB_ENV, TERM: 'xterm-256color' },
+    env: { ...labEnv(sbx), TERM: 'xterm-256color' },
   });
   await prisma.cloudLab.update({ where: { sandboxName }, data: { shellProcess: proc.name } });
   return { proc, reattached: false };

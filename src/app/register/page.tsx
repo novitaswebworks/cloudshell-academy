@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 export default function RegisterPage() {
-  const [formData, setFormData] = useState({ name: '', email: '', password: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', password: '', website: '' });
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
@@ -83,6 +83,7 @@ export default function RegisterPage() {
             <input
               type="email"
               required
+              autoComplete="email"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               className="w-full rounded-lg border border-neutral-200 px-4 py-2 focus:border-brand-500 focus:outline-none dark:border-neutral-800 dark:bg-neutral-950"
@@ -94,11 +95,20 @@ export default function RegisterPage() {
             <input
               type="password"
               required
+              minLength={8}
+              maxLength={72}
+              autoComplete="new-password"
+              aria-describedby="password-hint"
               value={formData.password}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
               className="w-full rounded-lg border border-neutral-200 px-4 py-2 focus:border-brand-500 focus:outline-none dark:border-neutral-800 dark:bg-neutral-950"
               placeholder="••••••••"
             />
+            <p id="password-hint" className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">At least 8 characters, with a number or symbol.</p>
+          </div>
+          {/* Left empty by people (it is hidden); bots fill it in */}
+          <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+            <label>Website<input type="text" tabIndex={-1} autoComplete="off" value={formData.website} onChange={(e) => setFormData({ ...formData, website: e.target.value })} /></label>
           </div>
           <button
             type="submit"

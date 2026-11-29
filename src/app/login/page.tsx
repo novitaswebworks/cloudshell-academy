@@ -24,7 +24,8 @@ export default function LoginPage() {
       });
 
       if (res?.error) {
-        setError('Invalid email or password');
+        // Show the wait time when sign-in is rate limited; any other failure stays generic
+        setError(res.error.startsWith('Too many attempts') ? res.error : 'Invalid email or password');
       } else {
         // Only same-site paths, so a crafted link can't bounce users to another site
         const callbackUrl = new URLSearchParams(window.location.search).get('callbackUrl');
@@ -61,6 +62,7 @@ export default function LoginPage() {
             <input
               type="email"
               required
+              autoComplete="email"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               className="w-full rounded-lg border border-neutral-200 px-4 py-2 focus:border-brand-500 focus:outline-none dark:border-neutral-800 dark:bg-neutral-950"
@@ -72,6 +74,7 @@ export default function LoginPage() {
             <input
               type="password"
               required
+              autoComplete="current-password"
               value={formData.password}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
               className="w-full rounded-lg border border-neutral-200 px-4 py-2 focus:border-brand-500 focus:outline-none dark:border-neutral-800 dark:bg-neutral-950"

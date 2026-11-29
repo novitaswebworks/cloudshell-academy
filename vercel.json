@@ -1,4 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["bom1"]
+  "regions": ["bom1"],
+  "schedules": {
+    "cleanup-labs": { "schedule": "30 21 * * *", "path": "/api/cron/cleanup-labs", "requestMethod": "GET" }
+  }
 }
